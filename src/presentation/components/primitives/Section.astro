@@ -1,14 +1,18 @@
 ---
+import SectionAmbient from './SectionAmbient.astro';
+
 interface Props {
   id: string;
   title: string;
   intro?: string;
   class?: string;
+  ambient?: boolean;
 }
-const { id, title, intro, class: className = '' } = Astro.props;
+const { id, title, intro, class: className = '', ambient = true } = Astro.props;
 ---
 
-<section id={id} data-section={id} aria-labelledby={`${id}-title`} class:list={['py-20 md:py-28', className]}>
+<section id={id} data-section={id} aria-labelledby={`${id}-title`} class:list={['relative isolate overflow-x-clip py-20 md:py-28', className]}>
+  {ambient && <SectionAmbient />}
   <div class="wrap">
     <header class="mb-10 max-w-2xl">
       <h2 id={`${id}-title`} class="text-3xl md:text-5xl">{title}</h2>

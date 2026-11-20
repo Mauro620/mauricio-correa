@@ -3,16 +3,19 @@ import '../../styles/glow.css';
 
 type Props = {
   as?: 'div' | 'a' | 'li' | 'button';
+  /** Tarjeta flotante con profundidad (flotación, halo, sombras, tilt 3D). Los ítems de menú no la usan. */
+  float?: boolean;
   class?: string;
   [attr: string]: unknown;
 };
 
-const { as: Tag = 'div', class: className, ...rest } = Astro.props;
+const { as: Tag = 'div', class: className, float = false, ...rest } = Astro.props;
 ---
 
-<Tag class:list={['glow', className]} data-glow {...rest}>
+<Tag class:list={['glow', className]} data-glow data-float={float ? '' : undefined} {...rest}>
   <span class="glow-fx glow-spot" aria-hidden="true"></span>
   <span class="glow-fx glow-ring" aria-hidden="true"></span>
+  <span class="glow-halo" aria-hidden="true"></span>
   <slot />
 </Tag>
 
@@ -22,9 +25,14 @@ const { as: Tag = 'div', class: className, ...rest } = Astro.props;
   if (!w.__glowInit) {
     w.__glowInit = true;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const TILT_MAX = 5; // grados; más se siente de feria
+    // Debe coincidir con el estado :hover de glow.css
+    const LIFT = 'perspective(1000px) translateY(-8px) scale(1.02)';
     let target: HTMLElement | null = null;
     let x = 0;
     let y = 0;
+    let tilt = false;
     let frame = 0;
 
     const paint = () => {
@@ -33,17 +41,39 @@ const { as: Tag = 'div', class: className, ...rest } = Astro.props;
       const r = target.getBoundingClientRect();
       target.style.setProperty('--mx', `${x - r.left}px`);
       target.style.setProperty('--my', `${y - r.top}px`);
+      target.style.setProperty('--hx', `${x - r.left - r.width / 2}px`);
+      target.style.setProperty('--hy', `${y - r.top - r.height / 2}px`);
+      if (tilt && r.width && r.height && target.hasAttribute('data-float')) {
+        const nx = Math.max(-0.5, Math.min(0.5, (x - r.left) / r.width - 0.5));
+        const ny = Math.max(-0.5, Math.min(0.5, (y - r.top) / r.height - 0.5));
+        // el CSS suaviza (transition 200ms) y devuelve al soltar; sin bucle propio
+        target.style.transform = `${LIFT} rotateX(${(-ny * 2 * TILT_MAX).toFixed(2)}deg) rotateY(${(nx * 2 * TILT_MAX).toFixed(2)}deg)`;
+      }
     };
     const track = (e: PointerEvent) => {
       if (reduce.matches) return;
       target = (e.target as Element).closest<HTMLElement>('[data-glow]');
       if (!target) return;
+      tilt = finePointer.matches && e.pointerType !== 'touch';
       x = e.clientX;
       y = e.clientY;
       frame ||= requestAnimationFrame(paint);
     };
     document.addEventListener('pointermove', track, { passive: true });
     document.addEventListener('pointerdown', track, { passive: true });
+    // al salir: halo al centro y tilt a 0 (el estilo inline sale, la transición de reposo lo devuelve suave)
+    document.addEventListener(
+      'pointerout',
+      (e) => {
+        const el = (e.target as Element).closest<HTMLElement>('[data-glow]');
+        if (!el || el.contains(e.relatedTarget as Node | null)) return;
+        if (target === el) target = null;
+        el.style.removeProperty('transform');
+        el.style.removeProperty('--hx');
+        el.style.removeProperty('--hy');
+      },
+      { passive: true },
+    );
     // teclado: el glow se centra en el elemento
     document.addEventListener('focusin', (e) => {
       const el = (e.target as Element).closest<HTMLElement>('[data-glow]');

@@ -1,11 +1,15 @@
 ---
+import type { Locale } from '../../../domain/value-objects/index.ts';
+import { t } from '../../../i18n/index.ts';
+
 interface Props {
   /** Path without extension under /media, e.g. "/media/paymi". Absent = TODO placeholder. */
   src?: string;
   poster?: string;
   label: string;
+  locale: Locale;
 }
-const { src, poster, label } = Astro.props;
+const { src, poster, label, locale } = Astro.props;
 ---
 
 {
@@ -25,7 +29,7 @@ const { src, poster, label } = Astro.props;
     </video>
   ) : (
     <div class="todo grid aspect-video w-full place-items-center rounded-lg border border-dashed border-border bg-surface-2 px-3 text-center">
-      TODO: video
+      {t(locale, 'case.videoTodo')}
     </div>
   )
 }

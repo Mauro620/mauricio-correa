@@ -1,6 +1,8 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { initAmbient } from './ambient';
+import { initFloatCards } from './floatCards';
 import { initPipelineCanvas } from './pipelineCanvas';
 
 let started = false;
@@ -79,6 +81,24 @@ function initAiFlows(): void {
   }
 }
 
+// Diagramas SVG: las aristas [data-flow] se dibujan con el scroll (stroke-dashoffset; SVG pequeño, aceptable).
+function initDiagramFlows(): void {
+  for (const svg of els<HTMLElement>('diagram-flow')) {
+    const edges = Array.from(svg.querySelectorAll<SVGGeometryElement>('[data-flow]')).filter(
+      (e) => typeof e.getTotalLength === 'function' && e.getTotalLength() > 0,
+    );
+    if (!edges.length) continue;
+    for (const e of edges) {
+      const len = e.getTotalLength();
+      e.style.strokeDasharray = `${len}`;
+      e.style.strokeDashoffset = `${len}`;
+    }
+    gsap
+      .timeline({ scrollTrigger: { trigger: svg, start: 'top 70%', end: 'bottom 80%', scrub: true } })
+      .to(edges, { strokeDashoffset: 0, ease: 'none', stagger: 1, duration: 1 });
+  }
+}
+
 export function initMotion(): void {
   if (started || typeof window === 'undefined') return;
   started = true;
@@ -88,9 +108,13 @@ export function initMotion(): void {
   if (!reduce) initLenis();
   initScrollSpy();
   initCounters(reduce);
-  for (const c of els<HTMLCanvasElement>('hero-pipeline')) initPipelineCanvas(c, reduce);
+  // Hero.astro marca un <div>, no un <canvas>: sin este guard getContext lanzaba y cortaba el resto de initMotion.
+  for (const c of els('hero-pipeline')) if (c instanceof HTMLCanvasElement) initPipelineCanvas(c, reduce);
   if (!reduce) {
     initTimelineLines();
     initAiFlows();
+    initDiagramFlows();
+    initAmbient();
+    initFloatCards();
   }
 }
