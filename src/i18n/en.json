@@ -137,5 +137,12 @@
     "leadDeveloper": "Lead developer",
     "founderCeo": "Founder and CEO",
     "selfStudy": "Self-study"
+  },
+  "case": {
+    "back": "Back to projects",
+    "tldr": "In short",
+    "demo": "Demo",
+    "stack": "Stack",
+    "aiNote": "AI note"
   }
 }

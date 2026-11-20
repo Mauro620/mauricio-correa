@@ -8,8 +8,10 @@ import Navbar from '../components/navigation/Navbar.astro';
 interface Props {
   locale: Locale;
   path: string;
+  title?: string;
+  description?: string;
 }
-const { locale, path } = Astro.props;
+const { locale, path, title, description } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,8 +22,8 @@ const { locale, path } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin />
     <Seo
-      title={t(locale, 'meta.homeTitle')}
-      description={t(locale, 'meta.homeDescription')}
+      title={title ?? t(locale, 'meta.homeTitle')}
+      description={description ?? t(locale, 'meta.homeDescription')}
       locale={locale}
       path={path}
     />

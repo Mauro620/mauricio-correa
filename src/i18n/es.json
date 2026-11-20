@@ -137,5 +137,12 @@
     "leadDeveloper": "Desarrollador principal",
     "founderCeo": "Fundador/CEO",
     "selfStudy": "Autoestudio"
+  },
+  "case": {
+    "back": "Volver a proyectos",
+    "tldr": "En resumen",
+    "demo": "Demo",
+    "stack": "Stack",
+    "aiNote": "Nota sobre IA"
   }
 }

@@ -1,0 +1,27 @@
+---
+import {
+  getFeaturedProjects,
+  getProjectBySlug,
+  getProjectsByCategory,
+} from '../../application/use-cases/index.ts';
+import { projectRepository, renderProjectBody } from '../../infrastructure/content/index.ts';
+import CaseStudyLayout from '../../presentation/layouts/CaseStudyLayout.astro';
+
+export async function getStaticPaths() {
+  const locale = 'es';
+  const groups = await Promise.all([
+    getFeaturedProjects(projectRepository, locale),
+    getProjectsByCategory(projectRepository, 'bigdata', locale),
+    getProjectsByCategory(projectRepository, 'in-progress', locale),
+  ]);
+  return groups.flat().map((p) => ({ params: { slug: p.slug } }));
+}
+
+const locale = 'es';
+const { slug } = Astro.params;
+const project = await getProjectBySlug(projectRepository, slug, locale);
+if (!project) throw new Error(`Project "${slug}" not found for ${locale}`);
+const Content = await renderProjectBody(slug, locale);
+---
+
+<CaseStudyLayout project={project}><Content /></CaseStudyLayout>

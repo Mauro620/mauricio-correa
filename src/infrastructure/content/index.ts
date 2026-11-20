@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import type {
   ExperienceRepository,
   ProjectRepository,
@@ -43,3 +43,10 @@ export const skillRepository: SkillRepository = {
     return (await getCollection('skills')).map((e) => ({ id: e.id, ...e.data }));
   },
 };
+
+export async function renderProjectBody(slug: string, locale: Locale) {
+  const entries = await getCollection('projects');
+  const entry = entries.find((e) => e.id === `${locale}/${slug}`);
+  if (!entry) throw new Error(`Project body "${locale}/${slug}" not found`);
+  return (await render(entry)).Content;
+}

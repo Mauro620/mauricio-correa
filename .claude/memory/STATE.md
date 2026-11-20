@@ -5,14 +5,14 @@ _Actualizado: 2026-11-20_
 - Portafolio de Mauricio Correa (Data Engineer). Spec completa: `.claude/memory/BRIEF.md` (leer antes de seguir).
 
 ## En qué vamos
-- Fases 0–2 commiteadas. Fase 3 hecha SIN commit: home completo es/en (ui-builder), GlowSurface+motion (motion-engineer), i18n 97 claves+Seo+MDX en (content-wiring). check/lint/test/build verdes.
-- Lighthouse móvil (es/en): perf 99, a11y 100, BP 96, SEO 100, LCP 1.8s, CLS 0.
-- Subagentes en paralelo chocan si uno depende de archivos del otro: lanzar con contratos cerrados (funcionó).
+- Fases 0–3 commiteadas. Fase 4 hecha SIN commit: CaseStudyLayout + rutas /proyectos/[slug] y /en/proyectos/[slug] (6+6), claves `case.*`, renderProjectBody en infrastructure. check/lint/test/build verdes (14 páginas).
+- Lighthouse móvil: home perf 99/a11y 100/BP 96/SEO 100 (LCP 1.8s, CLS 0); caso paymi 98/100/100/100.
+- Usuario probará sin contenido y luego entregará el contenido real (repos, videos, métricas, CV).
 
 ## Siguiente paso
-1. Commit Fase 3 (esperando OK).
-2. Fase 4: plantilla caso de estudio `/proyectos/[slug]` (+en/) y 3 destacados.
-3. Verificar en navegador: motion (contador muestra 0+ sin scroll), hero canvas, menú móvil.
+1. Commit Fase 4 (esperando OK).
+2. Fase 5 QA (design-reviewer + qa-runner) tras probar el usuario; o esperar contenido real primero.
+3. Verificar en navegador: motion (contador 0+ sin scroll, hero canvas vacío en captura), menú móvil.
 
 ## Pendientes
 - Confirmar: rol/fechas Alcaldía; nombre Seek vs Sick Predictions; status/rol de Sentiment, Seek y Energía (puestos como placeholder).
