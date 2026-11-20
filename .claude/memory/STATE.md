@@ -5,14 +5,14 @@ _Actualizado: 2026-11-20_
 - Portafolio de Mauricio Correa (Data Engineer). Spec completa: `.claude/memory/BRIEF.md` (leer antes de seguir).
 
 ## En qué vamos
-- Fases 0–3 commiteadas. Fase 4 hecha SIN commit: CaseStudyLayout + rutas /proyectos/[slug] y /en/proyectos/[slug] (6+6), claves `case.*`, renderProjectBody en infrastructure. check/lint/test/build verdes (14 páginas).
-- Lighthouse móvil: home perf 99/a11y 100/BP 96/SEO 100 (LCP 1.8s, CLS 0); caso paymi 98/100/100/100.
-- Usuario probará sin contenido y luego entregará el contenido real (repos, videos, métricas, CV).
+- Fases 0–4 + Actualización 1 commiteadas (contenido · diagramas · tarjetas). assets-inbox/ solo conserva PROMPT-ACTUALIZACION-1.md (untracked).
+- Contenido real: 7 experiencias, 6 proyectos (sick-prediction renombrado), skills por categoría+nivel, About con 3 fotos, CVs en public/cv, diagramas Paymi/Kibo, tarjetas flotantes (GlowSurface `float`, halo, tilt, ambiente de sección).
+- Lighthouse móvil: home 97/100/100/100, en 98/100/100/100, caso kibo 99/100/100/100. check/lint/test/build verdes.
+- Capturas en scratchpad (rest/hover). review-animations no invocable por el modelo: lo corre el usuario con `/review-animations`.
 
 ## Siguiente paso
-1. Commit Fase 4 (esperando OK).
-2. Fase 5 QA (design-reviewer + qa-runner) tras probar el usuario; o esperar contenido real primero.
-3. Verificar en navegador: motion (contador 0+ sin scroll, hero canvas vacío en captura), menú móvil.
+1. Usuario revisa y entrega TODOs de contenido.
+2. Fase 5 QA (design-reviewer + qa-runner), Fase 6 polish/harden/adapt/optimize, /ponytail-debt, learn-taste.
 
 ## Pendientes
 - Confirmar: rol/fechas Alcaldía; nombre Seek vs Sick Predictions; status/rol de Sentiment, Seek y Energía (puestos como placeholder).
