@@ -28,7 +28,8 @@
   "hero": {
     "name": "Mauricio Correa",
     "role": "Data Engineer with real payment systems experience",
-    "location": "Medellín / Envigado, Colombia",
+    "location": "Sabaneta, Antioquia, Colombia",
+    "status": "Freelance and open to Data Engineer roles in Colombia or remote.",
     "ctaProjects": "View projects",
     "ctaCv": "Download CV",
     "ctaContact": "Contact",
@@ -36,13 +37,14 @@
   },
   "proof": {
     "title": "Quick credibility",
-    "yearsValue": "3+",
-    "yearsLabel": "years of backend work",
+    "yearsValue": "~3",
+    "yearsLabel": "years in production software",
+    "companiesLabel": "Companies",
     "stackLabel": "Core stack",
-    "metric1Value": "TODO: measured figure",
-    "metric1Label": "TODO: what it measures and in which project",
-    "metric2Value": "TODO: measured figure",
-    "metric2Label": "TODO: what it measures and in which project"
+    "metric1Value": "~2,000",
+    "metric1Label": "users on Paymi, in production since Nov 2025",
+    "metric2Value": "30+",
+    "metric2Label": "merchant payment-gateway integrations audited (Evertec)"
   },
   "featured": {
     "title": "Featured projects",
@@ -98,7 +100,9 @@
     "evidenceTitle": "Evidence",
     "evidenceBody": "TODO: evidence from Procex, Paymi and Colombia Energy Data.",
     "explainTitle": "EXPLAIN before and after",
-    "explainTodo": "TODO: EXPLAIN block before and after a real optimization."
+    "explainTodo": "TODO: EXPLAIN block before and after a real optimization.",
+    "explainBefore": "Before",
+    "explainAfter": "After"
   },
   "timeline": {
     "title": "Timeline",
@@ -110,19 +114,29 @@
   },
   "about": {
     "title": "About",
-    "body": "Backend developer with over 3 years of experience in Python, FastAPI, Django and PostgreSQL, with real payment systems experience and a move toward Data Engineering. Founder and CEO of Kibo.",
+    "p1": "I build systems where data sits at the center: from payment integrations to pipelines that turn scattered information into decisions. I have almost 3 years of experience in production software, mostly in fintech: I was the lead and sole developer of Paymi, worked on gateway integrations at Evertec (PlacetoPay), and administered databases with millions of records at Procex.",
+    "p2": "Today I specialize in data engineering and data science: I am deepening my work with Spark and Airflow, taking an AWS architecture course, and building an end-to-end payments pipeline as a self-study project. I also founded Kibo, a WhatsApp bot with its own app and CRM that automates appointments and bookings.",
+    "p3": "I am in the ninth semester of Systems Engineering, I live in Sabaneta, and outside of code you will find me doing calisthenics, playing soccer or hiking with my dog.",
     "languagesLabel": "Languages",
-    "languages": "Native Spanish · English B2",
+    "languages": "Native Spanish · English B1 (actively improving)",
     "educationLabel": "Education",
-    "education": "Systems and Computer Engineering (IUE, in progress) · Software Programming Technician (SENA, 2021) · AWS certification (in progress)"
+    "education": "Systems Engineering (Institución Universitaria de Envigado, ninth semester, 2022–2027) · TODO: confirm the program's exact name · Software Programming Technician (SENA, 2021) · AWS Academy Cloud Computing (in progress)",
+    "photoAlt": {
+      "portrait": "Portrait of Mauricio Correa against a dark background",
+      "dog": "Mauricio smiling with his dog on his shoulders during a hike",
+      "laptop": "Mauricio holding his laptop while taking a mirror photo in an elevator"
+    }
   },
   "contact": {
     "title": "Contact",
     "intro": "For Data Engineer roles and for freelance data and backend work.",
+    "status": "Freelance and open to Data Engineer roles in Colombia or remote.",
     "emailLabel": "Email",
-    "emailValue": "TODO: contact email",
+    "emailValue": "mauro.celis620@gmail.com",
     "githubLabel": "GitHub",
-    "githubValue": "TODO: GitHub link"
+    "githubValue": "https://github.com/Mauro620",
+    "linkedinLabel": "LinkedIn",
+    "linkedinValue": "https://www.linkedin.com/in/mauricio-correa-celis-bb57b7253"
   },
   "footer": {
     "note": "Built with Astro.",
@@ -143,6 +157,60 @@
     "tldr": "In short",
     "demo": "Demo",
     "stack": "Stack",
-    "aiNote": "AI note"
+    "aiNote": "AI note",
+    "videoTodo": "TODO: demo video with fictional data"
+  },
+  "skills": {
+    "categories": {
+      "language": "Languages",
+      "data": "Data",
+      "database": "Databases",
+      "backend": "Backend",
+      "cloud-devops": "Cloud & DevOps",
+      "ml": "Machine learning"
+    },
+    "levels": {
+      "daily": "Daily use",
+      "projects": "Used in projects",
+      "exploring": "Exploring"
+    }
+  },
+  "experience": {
+    "present": "Present",
+    "datesTodo": "TODO: dates"
+  },
+  "diagram": {
+    "legend": {
+      "external": "External service",
+      "planned": "Being integrated"
+    },
+    "paymi": {
+      "title": "Paymi architecture",
+      "desc": "High-level flow: the user on mobile or desktop uses the React PWA, which calls the FastAPI REST API connected to PostgreSQL. FastAPI connects to Cloudinary for images, signatures and documents, and to Resend for transactional emails. The PWA, FastAPI and PostgreSQL run in a Railway container.",
+      "user": "User (mobile / desktop)",
+      "images": "Images, signatures, documents",
+      "emails": "Transactional emails"
+    },
+    "kibo": {
+      "title": "Kibo architecture",
+      "desc": "High-level flow: the end customer chats over WhatsApp through Evolution API (active) and Meta's official API (being integrated), both connected to the FastAPI backend. The backend uses PostgreSQL, a volume for WhatsApp data and external LLMs. The business owner manages appointments and bookings in the Next.js app/CRM; visitors land on Astro landing pages. Next.js and Astro run on Cloudflare; FastAPI, PostgreSQL, the volume and Evolution API run on Railway (TODO: confirm).",
+      "customer": "End customer",
+      "owner": "Business owner",
+      "visitor": "Visitor",
+      "crm": "App / CRM",
+      "landings": "Landings",
+      "waData": "WhatsApp data volume",
+      "todoProvider": "TODO: LLM provider",
+      "todoModel": "TODO: OpenAI model",
+      "todoEvolutionHost": "TODO: confirm Railway"
+    }
+  },
+  "pipeline": {
+    "stages": {
+      "raw": "Raw",
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold"
+    }
   }
 }

@@ -1,24 +1,30 @@
 ---
-title: 'Sentiment Streaming'
-tldr: 'TODO: one-line summary (problem + result).'
+title: 'SentimentStream'
+tldr: 'Real-time sentiment pipeline with Spark Structured Streaming, an NLP model in PySpark and an API for Power BI dashboards.'
 status: complete
 role: 'lead-developer'
 category: bigdata
-stack: ['TODO']
+stack: ['Python', 'PySpark', 'Spark Structured Streaming', 'MongoDB', 'Flask', 'Power BI', 'Docker', 'Jenkins']
 aiUsage: assisted
 ---
 
 ## Problem
 
-TODO: describe the real problem.
+TODO: describe the real problem that sentiment analysis solves.
 
 ## Architecture
 
-TODO: diagram (placeholder asset: `public/media/placeholder-diagram.svg`).
+Socket producer → PySpark (Spark Structured Streaming) → MongoDB, with raw / bronze / silver layers.
+
+TODO: diagram with `ArchitectureDiagram`.
 
 ## Decisions and trade-offs
 
-TODO: key decisions and their costs.
+- NLP model in PySpark (tokenization, TF-IDF, Naive Bayes) with versioned artifacts and metrics.
+- Flask REST API with API-key authentication, serving predictions to Power BI dashboards.
+- Clean Architecture, Docker Compose and Jenkins CI running ruff, black and pytest on every build.
+
+TODO: costs and trade-offs of each decision.
 
 ## What failed and how I fixed it
 
@@ -26,8 +32,9 @@ TODO: one real failure and its fix.
 
 ## Results
 
-TODO: measured metrics. No figures invented.
+TODO: measured metrics. No invented figures.
 
 ## Links
 
-TODO: repository, video demo (`public/media/`) and/or unlisted YouTube video.
+- Repository: https://github.com/Mauro620/SentimentsStream
+- TODO: demo video (`public/media/`) and/or unlisted YouTube.

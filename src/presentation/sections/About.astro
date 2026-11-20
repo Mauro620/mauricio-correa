@@ -1,26 +1,121 @@
 ---
+import { Picture } from 'astro:assets';
 import type { Locale } from '../../domain/value-objects/index.ts';
 import { t } from '../../i18n/index.ts';
 import Section from '../components/primitives/Section.astro';
+import dog from '../../assets/photos/sobre-mi-perro.jpg';
+import laptop from '../../assets/photos/sobre-mi-laptop.jpg';
+import portrait from '../../assets/photos/retrato-fondo-oscuro.jpg';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+
+const paragraphs = ['p1', 'p2', 'p3'] as const;
 ---
 
 <Section id="about" title={t(locale, 'about.title')}>
-  <div class="grid gap-10 md:grid-cols-2">
-    <p class="text-lg text-muted">{t(locale, 'about.body')}</p>
-    <dl class="space-y-5 text-sm">
-      <div>
-        <dt class="eyebrow mb-1">{t(locale, 'about.languagesLabel')}</dt>
-        <dd>{t(locale, 'about.languages')}</dd>
+  <div class="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
+    <div class="portrait mx-auto w-full max-w-sm md:max-w-none">
+      <Picture
+        src={portrait}
+        alt={t(locale, 'about.photoAlt.portrait')}
+        formats={['avif', 'webp']}
+        widths={[400, 640, 900]}
+        sizes="(min-width: 768px) 40vw, 90vw"
+        loading="lazy"
+        decoding="async"
+        class="portrait-img"
+      />
+      <span class="portrait-fade" aria-hidden="true"></span>
+    </div>
+    <div>
+      <div class="space-y-5 text-lg text-muted">
+        {paragraphs.map((p) => <p>{t(locale, `about.${p}`)}</p>)}
       </div>
-      <div>
-        <dt class="eyebrow mb-1">{t(locale, 'about.educationLabel')}</dt>
-        <dd>{t(locale, 'about.education')}</dd>
+      <dl class="mt-8 space-y-5 text-sm">
+        <div>
+          <dt class="eyebrow mb-1">{t(locale, 'about.languagesLabel')}</dt>
+          <dd>{t(locale, 'about.languages')}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow mb-1">{t(locale, 'about.educationLabel')}</dt>
+          <dd>{t(locale, 'about.education')}</dd>
+        </div>
+      </dl>
+      <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4">
+        <Picture
+          src={dog}
+          alt={t(locale, 'about.photoAlt.dog')}
+          formats={['avif', 'webp']}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 768px) 25vw, 45vw"
+          loading="lazy"
+          decoding="async"
+          class="side-img"
+          style="object-position: 50% 55%"
+        />
+        <Picture
+          src={laptop}
+          alt={t(locale, 'about.photoAlt.laptop')}
+          formats={['avif', 'webp']}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 768px) 25vw, 45vw"
+          loading="lazy"
+          decoding="async"
+          class="side-img"
+          style="object-position: 50% 62%"
+        />
       </div>
-    </dl>
+    </div>
   </div>
 </Section>
+
+<style>
+  .portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .portrait :global(.portrait-img),
+  .portrait :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .portrait :global(.portrait-img) {
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+  /* The blue backdrop melts into black; a faint red rim light comes from behind, top right. */
+  .portrait-fade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(70% 45% at 100% 18%, color-mix(in srgb, var(--red-500) 26%, transparent), transparent 70%),
+      linear-gradient(to top, var(--bg) 2%, transparent 45%),
+      radial-gradient(120% 90% at 50% 40%, transparent 45%, var(--bg) 100%);
+  }
+  .portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--bg);
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+  }
+  :global(.side-img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+  }
+</style>

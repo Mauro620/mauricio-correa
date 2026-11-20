@@ -28,7 +28,8 @@
   "hero": {
     "name": "Mauricio Correa",
     "role": "Data Engineer con experiencia real en sistemas de pagos",
-    "location": "Medellín / Envigado, Colombia",
+    "location": "Sabaneta, Antioquia, Colombia",
+    "status": "Freelance y abierto a roles de Data Engineer en Colombia o remoto.",
     "ctaProjects": "Ver proyectos",
     "ctaCv": "Descargar CV",
     "ctaContact": "Contacto",
@@ -36,13 +37,14 @@
   },
   "proof": {
     "title": "Credibilidad rápida",
-    "yearsValue": "3+",
-    "yearsLabel": "años de backend",
+    "yearsValue": "~3",
+    "yearsLabel": "años en software de producción",
+    "companiesLabel": "Empresas",
     "stackLabel": "Stack principal",
-    "metric1Value": "TODO: cifra medida",
-    "metric1Label": "TODO: qué mide y en qué proyecto",
-    "metric2Value": "TODO: cifra medida",
-    "metric2Label": "TODO: qué mide y en qué proyecto"
+    "metric1Value": "~2.000",
+    "metric1Label": "usuarios de Paymi, en producción desde nov 2025",
+    "metric2Value": "30+",
+    "metric2Label": "comercios con integraciones de pasarela auditadas (Evertec)"
   },
   "featured": {
     "title": "Proyectos destacados",
@@ -98,7 +100,9 @@
     "evidenceTitle": "Evidencia",
     "evidenceBody": "TODO: evidencia de Procex, Paymi y Datos de Energía en Colombia.",
     "explainTitle": "EXPLAIN antes y después",
-    "explainTodo": "TODO: bloque EXPLAIN antes y después de una optimización real."
+    "explainTodo": "TODO: bloque EXPLAIN antes y después de una optimización real.",
+    "explainBefore": "Antes",
+    "explainAfter": "Después"
   },
   "timeline": {
     "title": "Trayectoria",
@@ -110,19 +114,29 @@
   },
   "about": {
     "title": "Sobre mí",
-    "body": "Backend con más de 3 años en Python, FastAPI, Django y PostgreSQL, con experiencia real en sistemas de pagos y en transición hacia Data Engineer. Fundador y CEO de Kibo.",
+    "p1": "Construyo sistemas donde los datos son el centro: desde integraciones de pago hasta pipelines que convierten información dispersa en decisiones. Tengo casi 3 años de experiencia en software en producción, sobre todo en fintech: fui el desarrollador principal y único de Paymi, trabajé en integraciones de pasarela en Evertec (PlacetoPay) y administré bases de datos con millones de registros en Procex.",
+    "p2": "Hoy me especializo en ingeniería y ciencia de datos: profundizo en Spark y Airflow, curso Arquitectura en AWS y construyo un pipeline de pagos de punta a punta como proyecto de autoestudio. También fundé Kibo, un bot de WhatsApp con app y CRM propio que automatiza agendas y reservas.",
+    "p3": "Estudio noveno semestre de Ingeniería de Sistemas, vivo en Sabaneta y, fuera del código, me encuentras haciendo calistenia, jugando fútbol o de senderismo con mi perro.",
     "languagesLabel": "Idiomas",
-    "languages": "Español nativo · inglés B2",
+    "languages": "Español nativo · inglés B1 (en mejora activa)",
     "educationLabel": "Formación",
-    "education": "Ing. de Sistemas y Computación (IUE, en curso) · Técnico en Programación de Software (SENA, 2021) · Certificación AWS (en curso)"
+    "education": "Ingeniería de Sistemas (Institución Universitaria de Envigado, noveno semestre, 2022–2027) · TODO: confirmar nombre exacto del programa · Técnico en Programación de Software (SENA, 2021) · AWS Academy Cloud Computing (en curso)",
+    "photoAlt": {
+      "portrait": "Retrato de Mauricio Correa sobre fondo oscuro",
+      "dog": "Mauricio sonriendo con su perro sobre los hombros durante una caminata",
+      "laptop": "Mauricio con su portátil en la mano, tomándose una foto en un ascensor"
+    }
   },
   "contact": {
     "title": "Contacto",
     "intro": "Para roles de Data Engineer y para trabajo freelance de datos y backend.",
+    "status": "Freelance y abierto a roles de Data Engineer en Colombia o remoto.",
     "emailLabel": "Correo",
-    "emailValue": "TODO: correo de contacto",
+    "emailValue": "mauro.celis620@gmail.com",
     "githubLabel": "GitHub",
-    "githubValue": "TODO: enlace a GitHub"
+    "githubValue": "https://github.com/Mauro620",
+    "linkedinLabel": "LinkedIn",
+    "linkedinValue": "https://www.linkedin.com/in/mauricio-correa-celis-bb57b7253"
   },
   "footer": {
     "note": "Construido con Astro.",
@@ -143,6 +157,60 @@
     "tldr": "En resumen",
     "demo": "Demo",
     "stack": "Stack",
-    "aiNote": "Nota sobre IA"
+    "aiNote": "Nota sobre IA",
+    "videoTodo": "TODO: video demo con datos ficticios"
+  },
+  "skills": {
+    "categories": {
+      "language": "Lenguajes",
+      "data": "Datos",
+      "database": "Bases de datos",
+      "backend": "Backend",
+      "cloud-devops": "Cloud y DevOps",
+      "ml": "Machine learning"
+    },
+    "levels": {
+      "daily": "Uso diario",
+      "projects": "Usado en proyectos",
+      "exploring": "Explorando"
+    }
+  },
+  "experience": {
+    "present": "Actual",
+    "datesTodo": "TODO: fechas"
+  },
+  "diagram": {
+    "legend": {
+      "external": "Servicio externo",
+      "planned": "En integración"
+    },
+    "paymi": {
+      "title": "Arquitectura de Paymi",
+      "desc": "Flujo de alto nivel: el usuario en móvil o escritorio usa la PWA de React, que llama a la API REST de FastAPI conectada a PostgreSQL. FastAPI se conecta con Cloudinary para imágenes, firmas y documentos, y con Resend para emails transaccionales. La PWA, FastAPI y PostgreSQL corren en un contenedor de Railway.",
+      "user": "Usuario (móvil / escritorio)",
+      "images": "Imágenes, firmas, documentos",
+      "emails": "Emails transaccionales"
+    },
+    "kibo": {
+      "title": "Arquitectura de Kibo",
+      "desc": "Flujo de alto nivel: el cliente final conversa por WhatsApp a través de Evolution API (activa) y de la API oficial de Meta (en integración), conectadas al backend FastAPI. El backend usa PostgreSQL, un volumen para datos de WhatsApp y LLM externos. El dueño del negocio gestiona agenda y reservas en la app/CRM de Next.js; el visitante llega a landings en Astro. Next.js y Astro corren en Cloudflare; FastAPI, PostgreSQL, el volumen y Evolution API en Railway (TODO: confirmar).",
+      "customer": "Cliente final",
+      "owner": "Dueño del negocio",
+      "visitor": "Visitante",
+      "crm": "App / CRM",
+      "landings": "Landings",
+      "waData": "Volumen de datos de WhatsApp",
+      "todoProvider": "TODO: proveedor del LLM",
+      "todoModel": "TODO: modelo de OpenAI",
+      "todoEvolutionHost": "TODO: confirmar Railway"
+    }
+  },
+  "pipeline": {
+    "stages": {
+      "raw": "Raw",
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold"
+    }
   }
 }

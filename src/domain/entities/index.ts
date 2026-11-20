@@ -4,6 +4,8 @@ import type {
   ProjectCategory,
   ProjectRole,
   ProjectStatus,
+  SkillCategory,
+  SkillLevel,
   TimelineStageId,
 } from '../value-objects/index.ts';
 
@@ -18,6 +20,8 @@ export interface Project {
   readonly featuredOrder?: number;
   readonly stack: readonly string[];
   readonly aiUsage: AiUsage;
+  /** Path under public/, e.g. `/logos/kibo.svg`. Brand logos keep their own colors. */
+  readonly logo?: string;
 }
 
 export interface Experience {
@@ -37,7 +41,8 @@ export interface Experience {
 export interface Skill {
   readonly id: string;
   readonly name: string;
-  readonly category: 'language' | 'framework' | 'database';
+  readonly category: SkillCategory;
+  readonly level: SkillLevel;
 }
 
 export interface TimelineStage {

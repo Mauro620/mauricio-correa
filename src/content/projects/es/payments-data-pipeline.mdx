@@ -1,33 +1,35 @@
 ---
 title: 'Payments Data Pipeline'
-tldr: 'TODO: resumen de una línea (problema + resultado).'
+tldr: 'Pipeline batch sobre transacciones sintéticas: capa raw en S3, PySpark, modelo dimensional en Redshift y scoring de riesgo. En progreso.'
 status: in-progress
 role: 'self-study'
 category: in-progress
-stack: ['Python', 'SQL']
+stack: ['Python', 'PySpark', 'AWS S3', 'Amazon Redshift', 'Airflow', 'Terraform', 'Docker']
 aiUsage: assisted
 ---
 
 ## Problema
 
-TODO: describir el problema real.
+TODO: describir el problema que modela el pipeline (autoestudio).
 
 ## Arquitectura
 
-TODO: diagrama (asset de marcador: `public/media/placeholder-diagram.svg`).
+Capa raw en S3 → procesamiento con PySpark → modelo dimensional en Redshift → capa de scoring de riesgo. Agregando ahora orquestación con Airflow e infraestructura con Terraform, con Docker y CI.
+
+TODO: diagrama con `ArchitectureDiagram`.
 
 ## Decisiones y trade-offs
 
-TODO: decisiones de peso y sus costos.
+TODO: decisiones de diseño y sus costos.
 
 ## Qué falló y cómo lo resolví
 
-TODO: un fallo real y su corrección.
+TODO: un fallo real y su corrección, cuando exista.
 
 ## Resultados
 
-TODO: métricas medidas. No inventar cifras.
+TODO: métricas medidas, cuando el pipeline corra de punta a punta. No inventar cifras.
 
 ## Enlaces
 
-TODO: repo, demo en video (`public/media/`) y/o YouTube no listado.
+TODO: repositorio y demo en video (`public/media/`).

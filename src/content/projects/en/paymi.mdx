@@ -1,25 +1,30 @@
 ---
 title: 'Paymi'
-tldr: 'TODO: one-line summary (problem + result).'
+tldr: 'Web platform for payroll-deduction and personal loans (PWA), in production since November 30, 2025.'
 status: production
 role: 'lead-developer'
 category: featured
 featuredOrder: 1
-stack: ['Python', 'PostgreSQL']
+stack: ['FastAPI', 'Python', 'PostgreSQL', 'React (PWA)', 'Railway', 'Cloudinary', 'Resend']
 aiUsage: partial
 ---
 
 ## Problem
 
-TODO: describe the real problem.
+TODO: describe the problem the platform solves and for whom.
 
 ## Architecture
 
-TODO: diagram (placeholder asset: `public/media/placeholder-diagram.svg`).
+User (mobile / desktop) → React PWA → FastAPI (REST API) → PostgreSQL. FastAPI connects to Cloudinary (images, signatures, documents) and Resend (transactional emails). React PWA, FastAPI and PostgreSQL run in a Railway container.
+
 
 ## Decisions and trade-offs
 
-TODO: key decisions and their costs.
+- PostgreSQL schemas with a multilayer architecture, designed for scalability and maintainability.
+- Payment gateways (PlacetoPay / Evertec) integrated from FastAPI through REST APIs.
+- CI/CD with Railway to automate deployments.
+
+TODO: costs and trade-offs of each decision.
 
 ## What failed and how I fixed it
 
@@ -27,8 +32,10 @@ TODO: one real failure and its fix.
 
 ## Results
 
-TODO: measured metrics. No figures invented.
+- In production since 2025-11-30, with ~2,000 users.
+- 8,000+ `TODO: confirm whether these are payroll-loan credits or transactions`.
 
 ## Links
 
-TODO: repository, video demo (`public/media/`) and/or unlisted YouTube video.
+- Repository: confidential, no link. The case is told through architecture, decisions and a demo with fictional data.
+- TODO: demo video with fictional data (`public/media/`).

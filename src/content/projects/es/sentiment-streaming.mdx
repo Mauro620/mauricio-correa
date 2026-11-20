@@ -1,24 +1,30 @@
 ---
-title: 'Sentiment Streaming'
-tldr: 'TODO: resumen de una línea (problema + resultado).'
+title: 'SentimentStream'
+tldr: 'Pipeline de sentimiento en tiempo real con Spark Structured Streaming, modelo NLP en PySpark y API para dashboards de Power BI.'
 status: complete
 role: 'lead-developer'
 category: bigdata
-stack: ['TODO']
+stack: ['Python', 'PySpark', 'Spark Structured Streaming', 'MongoDB', 'Flask', 'Power BI', 'Docker', 'Jenkins']
 aiUsage: assisted
 ---
 
 ## Problema
 
-TODO: describir el problema real.
+TODO: describir el problema real que resuelve el análisis de sentimiento.
 
 ## Arquitectura
 
-TODO: diagrama (asset de marcador: `public/media/placeholder-diagram.svg`).
+Socket producer → PySpark (Spark Structured Streaming) → MongoDB, con capas raw / bronze / silver.
+
+TODO: diagrama con `ArchitectureDiagram`.
 
 ## Decisiones y trade-offs
 
-TODO: decisiones de peso y sus costos.
+- Modelo NLP en PySpark (tokenización, TF-IDF, Naive Bayes) con artefactos y métricas versionados.
+- API REST en Flask con autenticación por API key, que sirve predicciones a dashboards de Power BI.
+- Clean Architecture, Docker Compose y Jenkins CI ejecutando ruff, black y pytest en cada build.
+
+TODO: costos y trade-offs de cada decisión.
 
 ## Qué falló y cómo lo resolví
 
@@ -30,4 +36,5 @@ TODO: métricas medidas. No inventar cifras.
 
 ## Enlaces
 
-TODO: repo, demo en video (`public/media/`) y/o YouTube no listado.
+- Repositorio: https://github.com/Mauro620/SentimentsStream
+- TODO: video demo (`public/media/`) y/o YouTube no listado.

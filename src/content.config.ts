@@ -5,6 +5,8 @@ import {
   PROJECT_CATEGORIES,
   PROJECT_ROLES,
   PROJECT_STATUSES,
+  SKILL_CATEGORIES,
+  SKILL_LEVELS,
   TIMELINE_STAGES,
 } from './domain/value-objects/index.ts';
 
@@ -21,6 +23,7 @@ const projects = defineCollection({
     featuredOrder: z.number().int().positive().optional(),
     stack: z.array(z.string()),
     aiUsage: z.enum(AI_USAGES),
+    logo: z.string().startsWith('/').optional(),
   }),
 });
 
@@ -41,7 +44,8 @@ const skills = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/skills' }),
   schema: z.object({
     name: z.string(),
-    category: z.enum(['language', 'framework', 'database']),
+    category: z.enum(SKILL_CATEGORIES),
+    level: z.enum(SKILL_LEVELS),
   }),
 });
 

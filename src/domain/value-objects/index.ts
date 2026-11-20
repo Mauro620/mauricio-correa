@@ -16,3 +16,9 @@ export type AiUsage = (typeof AI_USAGES)[number];
 
 export const TIMELINE_STAGES = ['first-steps', 'backend-payments', 'data'] as const;
 export type TimelineStageId = (typeof TIMELINE_STAGES)[number];
+
+export const SKILL_CATEGORIES = ['language', 'data', 'database', 'backend', 'cloud-devops', 'ml'] as const;
+export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
+
+export const SKILL_LEVELS = ['daily', 'projects', 'exploring'] as const;
+export type SkillLevel = (typeof SKILL_LEVELS)[number];

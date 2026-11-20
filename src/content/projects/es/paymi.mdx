@@ -1,25 +1,30 @@
 ---
 title: 'Paymi'
-tldr: 'TODO: resumen de una línea (problema + resultado).'
+tldr: 'Plataforma web de créditos de libranza y libre inversión (PWA), en producción desde el 30 de noviembre de 2025.'
 status: production
 role: 'lead-developer'
 category: featured
 featuredOrder: 1
-stack: ['Python', 'PostgreSQL']
+stack: ['FastAPI', 'Python', 'PostgreSQL', 'React (PWA)', 'Railway', 'Cloudinary', 'Resend']
 aiUsage: partial
 ---
 
 ## Problema
 
-TODO: describir el problema real.
+TODO: describir el problema que resuelve la plataforma y para quién.
 
 ## Arquitectura
 
-TODO: diagrama (asset de marcador: `public/media/placeholder-diagram.svg`).
+Usuario (móvil / escritorio) → React PWA → FastAPI (API REST) → PostgreSQL. FastAPI se conecta con Cloudinary (imágenes, firmas, documentos) y Resend (emails transaccionales). React PWA, FastAPI y PostgreSQL corren en un contenedor de Railway.
+
 
 ## Decisiones y trade-offs
 
-TODO: decisiones de peso y sus costos.
+- Esquemas PostgreSQL con arquitectura multicapa, pensados para escalabilidad y mantenibilidad.
+- Pasarelas de pago (PlacetoPay / Evertec) integradas desde FastAPI mediante APIs REST.
+- CI/CD con Railway para automatizar despliegues.
+
+TODO: costos y trade-offs de cada decisión.
 
 ## Qué falló y cómo lo resolví
 
@@ -27,8 +32,10 @@ TODO: un fallo real y su corrección.
 
 ## Resultados
 
-TODO: métricas medidas. No inventar cifras.
+- En producción desde el 2025-11-30, con ~2.000 usuarios.
+- +8.000 `TODO: confirmar si son créditos de libranza o transacciones`.
 
 ## Enlaces
 
-TODO: repo, demo en video (`public/media/`) y/o YouTube no listado.
+- Repositorio: confidencial, sin enlace. El caso se cuenta con arquitectura, decisiones y demo con datos ficticios.
+- TODO: video demo con datos ficticios (`public/media/`).

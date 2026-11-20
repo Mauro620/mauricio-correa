@@ -1,33 +1,35 @@
 ---
 title: 'Payments Data Pipeline'
-tldr: 'TODO: one-line summary (problem + result).'
+tldr: 'Batch pipeline over synthetic transactions: S3 raw layer, PySpark, a Redshift dimensional model and risk scoring. In progress.'
 status: in-progress
 role: 'self-study'
 category: in-progress
-stack: ['Python', 'SQL']
+stack: ['Python', 'PySpark', 'AWS S3', 'Amazon Redshift', 'Airflow', 'Terraform', 'Docker']
 aiUsage: assisted
 ---
 
 ## Problem
 
-TODO: describe the real problem.
+TODO: describe the problem the pipeline models (self-study).
 
 ## Architecture
 
-TODO: diagram (placeholder asset: `public/media/placeholder-diagram.svg`).
+S3 raw layer → PySpark processing → Redshift dimensional model → risk-scoring layer. Currently adding Airflow orchestration and Terraform infrastructure, with Docker and CI.
+
+TODO: diagram with `ArchitectureDiagram`.
 
 ## Decisions and trade-offs
 
-TODO: key decisions and their costs.
+TODO: design decisions and their costs.
 
 ## What failed and how I fixed it
 
-TODO: one real failure and its fix.
+TODO: one real failure and its fix, once there is one.
 
 ## Results
 
-TODO: measured metrics. No figures invented.
+TODO: measured metrics, once the pipeline runs end to end. No invented figures.
 
 ## Links
 
-TODO: repository, video demo (`public/media/`) and/or unlisted YouTube video.
+TODO: repository and demo video (`public/media/`).

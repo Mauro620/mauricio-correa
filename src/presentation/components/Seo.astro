@@ -21,6 +21,22 @@ const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_CO';
 // TODO: asset pendiente public/og/default.png (1200x630)
 const ogImage = absolute('/og/default.png');
 const siteName = t(locale, 'meta.siteName');
+const email = t(locale, 'contact.emailValue');
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t(locale, 'hero.name'),
+  jobTitle: t(locale, 'hero.role'),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Sabaneta',
+    addressRegion: 'Antioquia',
+    addressCountry: 'CO',
+  },
+  sameAs: [t(locale, 'contact.githubValue'), t(locale, 'contact.linkedinValue')].filter((u) => u.startsWith('http')),
+  ...(email.startsWith('TODO') ? {} : { email }),
+  ...(site ? { url: absolute(localizedPath(locale, '/')) } : {}),
+};
 ---
 
 <title>{title}</title>
@@ -47,3 +63,4 @@ const siteName = t(locale, 'meta.siteName');
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {ogImage && <meta name="twitter:image" content={ogImage} />}
+<script type="application/ld+json" set:html={JSON.stringify(person)} />

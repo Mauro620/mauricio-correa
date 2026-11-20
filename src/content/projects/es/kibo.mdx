@@ -1,25 +1,33 @@
 ---
 title: 'Kibo'
-tldr: 'TODO: resumen de una línea (problema + resultado).'
+tldr: 'Bot de WhatsApp con app y CRM propio que automatiza agendas y reservas. v1.9.0 en producción desde el 20 de octubre de 2026.'
 status: production
 role: 'founder-ceo'
 category: featured
 featuredOrder: 3
-stack: ['TODO']
+logo: '/logos/kibo.svg'
+stack: ['Monorepo', 'FastAPI', 'PostgreSQL', 'Evolution API', 'Next.js', 'Astro', 'OpenAI', 'Cloudflare', 'Railway', 'TODO: proveedor del LLM principal']
 aiUsage: assisted
 ---
 
 ## Problema
 
-TODO: describir el problema real.
+Automatizar agendas y reservas de negocios pequeños que atienden a sus clientes por WhatsApp.
+
+TODO: describir el problema real con un caso de cliente.
 
 ## Arquitectura
 
-TODO: diagrama (asset de marcador: `public/media/placeholder-diagram.svg`).
+Cliente final ↔ WhatsApp ↔ Evolution API (activa) y Meta WhatsApp Cloud API (en integración) ↔ backend FastAPI (monorepo) → PostgreSQL, volumen de datos de WhatsApp, LLM principal (`TODO: proveedor`) y OpenAI (`TODO: modelo`). El dueño del negocio usa la app/CRM en Next.js para agenda y reservas. El visitante llega a las landings en Astro. Next.js y Astro corren en Cloudflare; FastAPI, PostgreSQL, el volumen y Evolution API en Railway (`TODO: confirmar que Evolution corre en Railway`).
+
 
 ## Decisiones y trade-offs
 
-TODO: decisiones de peso y sus costos.
+- Monorepo con backend FastAPI, app/CRM y landings.
+- Evolution API para WhatsApp en negocios pequeños, mientras se integra la API oficial de Meta.
+- Volumen dedicado para los datos de WhatsApp.
+
+TODO: motivo y costo de cada decisión.
 
 ## Qué falló y cómo lo resolví
 
@@ -27,8 +35,11 @@ TODO: un fallo real y su corrección.
 
 ## Resultados
 
-TODO: métricas medidas. No inventar cifras.
+- v1.9.0 en producción desde el 2026-10-20.
+- 6 usuarios, 70 agendas gestionadas automáticamente y ~10 agendas rescatadas (`TODO: definir "rescatada" en una frase`).
+- 1 negocio usando reservas (en prueba).
 
 ## Enlaces
 
-TODO: repo, demo en video (`public/media/`) y/o YouTube no listado.
+- Repositorio: privado, sin enlace.
+- TODO: video demo (`public/media/`).

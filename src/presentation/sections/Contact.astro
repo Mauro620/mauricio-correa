@@ -7,16 +7,36 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const channels = ['email', 'github'] as const;
+const channels = [
+  { key: 'email', href: (v: string) => `mailto:${v}` },
+  { key: 'github', href: (v: string) => v },
+  { key: 'linkedin', href: (v: string) => v },
+] as const;
+const rows = channels.map((c) => {
+  const value = t(locale, `contact.${c.key}Value`);
+  return { label: t(locale, `contact.${c.key}Label`), value, href: value.startsWith('TODO') ? null : c.href(value) };
+});
 ---
 
 <Section id="contact" title={t(locale, 'contact.title')} intro={t(locale, 'contact.intro')}>
-  <dl class="space-y-3 font-mono text-sm">
+  <dl class="space-y-4 font-mono text-sm">
     {
-      channels.map((c) => (
+      rows.map((r) => (
         <div>
-          <dt class="eyebrow">{t(locale, `contact.${c}Label`)}</dt>
-          <dd class="todo">{t(locale, `contact.${c}Value`)}</dd>
+          <dt class="eyebrow">{r.label}</dt>
+          <dd>
+            {r.href ? (
+              <a
+                href={r.href}
+                class="inline-flex min-h-11 items-center break-all text-text underline decoration-border underline-offset-4 transition-colors hover:text-red-400 hover:decoration-red-400"
+                {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {r.value.replace(/^https?:\/\//, '')}
+              </a>
+            ) : (
+              <span class="todo">{r.value}</span>
+            )}
+          </dd>
         </div>
       ))
     }

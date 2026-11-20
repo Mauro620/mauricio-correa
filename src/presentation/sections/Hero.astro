@@ -7,7 +7,6 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const stages = ['raw', 'bronze', 'silver', 'gold'] as const;
 ---
 
 <section
@@ -22,17 +21,11 @@ const stages = ['raw', 'bronze', 'silver', 'gold'] as const;
     <p class="mt-6 max-w-2xl text-xl text-muted md:text-2xl">{t(locale, 'hero.role')}</p>
     <div class="mt-10 flex flex-wrap gap-3">
       <Button href="#featured">{t(locale, 'hero.ctaProjects')}</Button>
-      <Button href={`/cv/CV-${locale}.pdf`} variant="secondary" download>{t(locale, 'hero.ctaCv')}</Button>
+      <Button href={`/cv/CV-${locale}.pdf`} variant="secondary" download={`CV-${locale}.pdf`}>{t(locale, 'hero.ctaCv')}</Button>
       <Button href="#contact" variant="secondary">{t(locale, 'hero.ctaContact')}</Button>
     </div>
-    <div data-motion="hero-pipeline" class="mt-16" role="img" aria-label={t(locale, 'hero.pipelineLabel')}>
-      <ol class="grid grid-cols-4 gap-2 border-t border-border pt-4 font-mono text-xs text-muted sm:text-sm">
-        {
-          stages.map((s) => (
-            <li data-pipeline-stage={s}>{s}</li>
-          ))
-        }
-      </ol>
+    <div class="mt-16" role="img" aria-label={t(locale, 'hero.pipelineLabel')}>
+      <canvas data-motion="hero-pipeline" class="block h-40 w-full" aria-hidden="true"></canvas>
     </div>
   </div>
 </section>
