@@ -1,0 +1,55 @@
+---
+import '../../styles/glow.css';
+
+type Props = {
+  as?: 'div' | 'a' | 'li' | 'button';
+  class?: string;
+  [attr: string]: unknown;
+};
+
+const { as: Tag = 'div', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['glow', className]} data-glow {...rest}>
+  <span class="glow-fx glow-spot" aria-hidden="true"></span>
+  <span class="glow-fx glow-ring" aria-hidden="true"></span>
+  <slot />
+</Tag>
+
+<script>
+  // Un solo listener delegado; el flag de window lo hace idempotente (script se inyecta una vez por bundle, pero HMR/transiciones podrían repetirlo).
+  const w = window as Window & { __glowInit?: boolean };
+  if (!w.__glowInit) {
+    w.__glowInit = true;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let target: HTMLElement | null = null;
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+
+    const paint = () => {
+      frame = 0;
+      if (!target) return;
+      const r = target.getBoundingClientRect();
+      target.style.setProperty('--mx', `${x - r.left}px`);
+      target.style.setProperty('--my', `${y - r.top}px`);
+    };
+    const track = (e: PointerEvent) => {
+      if (reduce.matches) return;
+      target = (e.target as Element).closest<HTMLElement>('[data-glow]');
+      if (!target) return;
+      x = e.clientX;
+      y = e.clientY;
+      frame ||= requestAnimationFrame(paint);
+    };
+    document.addEventListener('pointermove', track, { passive: true });
+    document.addEventListener('pointerdown', track, { passive: true });
+    // teclado: el glow se centra en el elemento
+    document.addEventListener('focusin', (e) => {
+      const el = (e.target as Element).closest<HTMLElement>('[data-glow]');
+      if (!el || reduce.matches) return;
+      el.style.setProperty('--mx', `${el.offsetWidth / 2}px`);
+      el.style.setProperty('--my', `${el.offsetHeight / 2}px`);
+    });
+  }
+</script>

@@ -1,0 +1,38 @@
+---
+import type { Locale } from '../../domain/value-objects/index.ts';
+import { t } from '../../i18n/index.ts';
+import Button from '../components/primitives/Button.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const stages = ['raw', 'bronze', 'silver', 'gold'] as const;
+---
+
+<section
+  id="hero"
+  data-section="hero"
+  aria-labelledby="hero-title"
+  class="flex min-h-svh items-center pt-24 pb-16"
+>
+  <div class="wrap">
+    <p class="eyebrow mb-5">{t(locale, 'hero.location')}</p>
+    <h1 id="hero-title" class="text-5xl sm:text-7xl md:text-8xl">{t(locale, 'hero.name')}</h1>
+    <p class="mt-6 max-w-2xl text-xl text-muted md:text-2xl">{t(locale, 'hero.role')}</p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <Button href="#featured">{t(locale, 'hero.ctaProjects')}</Button>
+      <Button href={`/cv/CV-${locale}.pdf`} variant="secondary" download>{t(locale, 'hero.ctaCv')}</Button>
+      <Button href="#contact" variant="secondary">{t(locale, 'hero.ctaContact')}</Button>
+    </div>
+    <div data-motion="hero-pipeline" class="mt-16" role="img" aria-label={t(locale, 'hero.pipelineLabel')}>
+      <ol class="grid grid-cols-4 gap-2 border-t border-border pt-4 font-mono text-xs text-muted sm:text-sm">
+        {
+          stages.map((s) => (
+            <li data-pipeline-stage={s}>{s}</li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

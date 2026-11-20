@@ -1,0 +1,26 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary';
+  class?: string;
+  [attr: string]: unknown;
+}
+const { href, variant = 'primary', class: className = '', ...attrs } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const look =
+  variant === 'primary'
+    ? 'bg-red-500 text-white hover:bg-red-400 hover:text-bg border-transparent'
+    : 'bg-transparent text-text border-border hover:border-red-400 hover:text-red-400';
+---
+
+<Tag
+  href={href}
+  class:list={[
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-medium transition-colors duration-150',
+    look,
+    className,
+  ]}
+  {...attrs}
+>
+  <slot />
+</Tag>

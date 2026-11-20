@@ -1,0 +1,33 @@
+---
+import type { Locale } from '../../../domain/value-objects/index.ts';
+import { LOCALES } from '../../../domain/value-objects/index.ts';
+import { localizedPath, t } from '../../../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+---
+
+<ul class="flex items-center gap-1 font-mono text-xs" aria-label={t(locale, 'language.label')}>
+  {
+    LOCALES.map((l) => (
+      <li>
+        <a
+          href={localizedPath(l, path)}
+          hreflang={l}
+          lang={l}
+          aria-label={t(l, `language.${l}`)}
+          aria-current={l === locale ? 'true' : undefined}
+          class:list={[
+            'inline-flex min-h-11 min-w-11 items-center justify-center rounded uppercase transition-colors',
+            l === locale ? 'text-text' : 'text-muted hover:text-red-400',
+          ]}
+        >
+          {l}
+        </a>
+      </li>
+    ))
+  }
+</ul>

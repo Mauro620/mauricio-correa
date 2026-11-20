@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../../domain/value-objects/index.ts';
+import { t } from '../../i18n/index.ts';
+import Seo from '../components/Seo.astro';
+import Navbar from '../components/navigation/Navbar.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin />
+    <Seo
+      title={t(locale, 'meta.homeTitle')}
+      description={t(locale, 'meta.homeDescription')}
+      locale={locale}
+      path={path}
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{t(locale, 'skip.toContent')}</a>
+    <Navbar locale={locale} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="border-t border-border py-8">
+      <div class="wrap flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
+        <p>{t(locale, 'footer.note')}</p>
+        <a href="#main" class="inline-flex min-h-11 items-center hover:text-red-400">{t(locale, 'footer.backToTop')}</a>
+      </div>
+    </footer>
+    <script>
+      import { initMotion } from '../motion/index.ts';
+      initMotion();
+    </script>
+  </body>
+</html>

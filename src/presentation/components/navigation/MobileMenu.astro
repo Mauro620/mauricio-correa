@@ -1,0 +1,66 @@
+---
+import type { Locale } from '../../../domain/value-objects/index.ts';
+import { t } from '../../../i18n/index.ts';
+import GlowSurface from '../primitives/GlowSurface.astro';
+
+interface Props {
+  locale: Locale;
+  items: readonly { id: string; label: string }[];
+}
+const { locale, items } = Astro.props;
+---
+
+<div class="md:hidden" data-mobile-menu>
+  <button
+    type="button"
+    class="inline-flex min-h-11 items-center rounded-lg border border-border px-4 font-mono text-xs"
+    aria-expanded="false"
+    aria-controls="mobile-menu-panel"
+    data-menu-toggle
+  >
+    <span data-open>{t(locale, 'nav.open')}</span>
+    <span data-close hidden>{t(locale, 'nav.close')}</span>
+  </button>
+  <div
+    id="mobile-menu-panel"
+    hidden
+    class="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-bg/95 p-5 backdrop-blur"
+  >
+    <ul class="flex flex-col gap-2">
+      {
+        items.map((i) => (
+          <GlowSurface as="li" class="list-none rounded-lg border border-border bg-surface">
+            <a href={`#${i.id}`} data-section={i.id} data-nav-link class="block px-4 py-3 text-lg">
+              {i.label}
+            </a>
+          </GlowSurface>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  const toggle = root?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = root?.querySelector<HTMLElement>('#mobile-menu-panel');
+  if (root && toggle && panel) {
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      toggle.querySelector<HTMLElement>('[data-open]')!.hidden = open;
+      toggle.querySelector<HTMLElement>('[data-close]')!.hidden = !open;
+      document.body.classList.toggle('overflow-hidden', open);
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    panel.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        set(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

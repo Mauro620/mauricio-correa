@@ -1,0 +1,35 @@
+---
+import type { Locale } from '../../domain/value-objects/index.ts';
+import { t } from '../../i18n/index.ts';
+import Section from '../components/primitives/Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const steps = ['businessModel', 'dataModeling', 'architecture', 'specification', 'implementation', 'review', 'testing'] as const;
+const evidence = ['spec', 'correction', 'adr'] as const;
+---
+
+<Section id="ai" title={t(locale, 'ai.title')} intro={t(locale, 'ai.intro')}>
+  <ol data-motion="ai-flow" aria-label={t(locale, 'ai.flowLabel')} class="relative space-y-4 border-l border-border pl-6">
+    {
+      steps.map((k, i) => (
+        <li data-ai-step class="relative">
+          <span class="absolute top-2 -left-[1.9rem] size-2.5 rounded-full border border-red-400 bg-bg" aria-hidden="true" />
+          <p class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</p>
+          <p class="text-lg">{t(locale, `ai.steps.${k}`)}</p>
+          {k === 'review' && <p class="font-mono text-sm text-muted">{t(locale, 'ai.steps.reviewChecks')}</p>}
+        </li>
+      ))
+    }
+  </ol>
+  <h3 class="eyebrow mt-12 mb-4">{t(locale, 'ai.evidenceTitle')}</h3>
+  <ul class="grid gap-4 md:grid-cols-3">
+    {
+      evidence.map((k) => (
+        <li class="todo rounded-lg border border-dashed border-border p-4">{t(locale, `ai.evidence.${k}`)}</li>
+      ))
+    }
+  </ul>
+</Section>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  /** Path without extension under /media, e.g. "/media/paymi". Absent = TODO placeholder. */
+  src?: string;
+  poster?: string;
+  label: string;
+}
+const { src, poster, label } = Astro.props;
+---
+
+{
+  src ? (
+    <video
+      class="aspect-video w-full rounded-lg border border-border bg-surface-2 object-cover"
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster={poster}
+      aria-label={label}
+      data-video-loop
+    >
+      <source src={`${src}.webm`} type="video/webm" />
+      <source src={`${src}.mp4`} type="video/mp4" />
+    </video>
+  ) : (
+    <div class="todo grid aspect-video w-full place-items-center rounded-lg border border-dashed border-border bg-surface-2 px-3 text-center">
+      TODO: video
+    </div>
+  )
+}
+
+<script>
+  // Play only while visible; skip entirely under reduced motion.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) void v.play().catch(() => {});
+        else v.pause();
+      }
+    });
+    document.querySelectorAll('[data-video-loop]').forEach((v) => io.observe(v));
+  }
+</script>

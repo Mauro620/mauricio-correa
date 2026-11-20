@@ -1,0 +1,26 @@
+---
+import type { Locale } from '../../domain/value-objects/index.ts';
+import { t } from '../../i18n/index.ts';
+import Section from '../components/primitives/Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<Section id="about" title={t(locale, 'about.title')}>
+  <div class="grid gap-10 md:grid-cols-2">
+    <p class="text-lg text-muted">{t(locale, 'about.body')}</p>
+    <dl class="space-y-5 text-sm">
+      <div>
+        <dt class="eyebrow mb-1">{t(locale, 'about.languagesLabel')}</dt>
+        <dd>{t(locale, 'about.languages')}</dd>
+      </div>
+      <div>
+        <dt class="eyebrow mb-1">{t(locale, 'about.educationLabel')}</dt>
+        <dd>{t(locale, 'about.education')}</dd>
+      </div>
+    </dl>
+  </div>
+</Section>

@@ -1,0 +1,52 @@
+---
+import type { Experience, Skill } from '../../domain/entities/index.ts';
+import type { Locale } from '../../domain/value-objects/index.ts';
+import { t } from '../../i18n/index.ts';
+import Section from '../components/primitives/Section.astro';
+import Tag from '../components/primitives/Tag.astro';
+
+interface Props {
+  locale: Locale;
+  experiences: readonly Experience[];
+  skills: readonly Skill[];
+}
+const { locale, experiences, skills } = Astro.props;
+// "3+" -> animated 3 plus a static suffix; any non-numeric value renders as plain text.
+const years = t(locale, 'proof.yearsValue').match(/^(\d+)(\D*)$/);
+const todoMetrics = ['metric1', 'metric2'] as const;
+---
+
+<Section id="proof" title={t(locale, 'proof.title')}>
+  <dl class="grid gap-6 sm:grid-cols-3">
+    <div class="border-t border-border pt-4">
+      <dd class="font-mono text-5xl">
+        {
+          years ? (
+            <>
+              <span data-motion="counter" data-count-to={years[1]}>{years[1]}</span>
+              {years[2]}
+            </>
+          ) : (
+            t(locale, 'proof.yearsValue')
+          )
+        }
+      </dd>
+      <dt class="mt-2 text-sm text-muted">{t(locale, 'proof.yearsLabel')}</dt>
+    </div>
+    {
+      todoMetrics.map((m) => (
+        <div class="border-t border-border pt-4">
+          <dd class="todo text-base">{t(locale, `proof.${m}Value`)}</dd>
+          <dt class="mt-2 text-sm text-muted">{t(locale, `proof.${m}Label`)}</dt>
+        </div>
+      ))
+    }
+  </dl>
+  <ul class="mt-12 flex flex-wrap gap-2">
+    {experiences.map((e) => <li><Tag>{e.company}</Tag></li>)}
+  </ul>
+  <h3 class="eyebrow mt-10 mb-4">{t(locale, 'proof.stackLabel')}</h3>
+  <ul class="flex flex-wrap gap-2">
+    {skills.map((s) => <li><Tag>{s.name}</Tag></li>)}
+  </ul>
+</Section>

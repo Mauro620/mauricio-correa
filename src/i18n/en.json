@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "siteName": "Mauricio Correa",
+    "homeTitle": "Mauricio Correa — Data Engineer",
+    "homeDescription": "Data Engineer with real payment systems experience. Projects, background, and AI usage declared openly."
+  },
+  "skip": {
+    "toContent": "Skip to content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "featured": "Projects",
+    "bigdata": "Big Data",
+    "inprogress": "In progress",
+    "ai": "AI",
+    "databases": "Databases",
+    "timeline": "Timeline",
+    "about": "About",
+    "contact": "Contact",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "language": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English"
+  },
+  "hero": {
+    "name": "Mauricio Correa",
+    "role": "Data Engineer with real payment systems experience",
+    "location": "Medellín / Envigado, Colombia",
+    "ctaProjects": "View projects",
+    "ctaCv": "Download CV",
+    "ctaContact": "Contact",
+    "pipelineLabel": "Data pipeline: raw, bronze, silver and gold"
+  },
+  "proof": {
+    "title": "Quick credibility",
+    "yearsValue": "3+",
+    "yearsLabel": "years of backend work",
+    "stackLabel": "Core stack",
+    "metric1Value": "TODO: measured figure",
+    "metric1Label": "TODO: what it measures and in which project",
+    "metric2Value": "TODO: measured figure",
+    "metric2Label": "TODO: what it measures and in which project"
+  },
+  "featured": {
+    "title": "Featured projects",
+    "intro": "Each project states its status, my role, and how much of its development was AI-assisted.",
+    "viewCase": "View case study"
+  },
+  "bigdata": {
+    "title": "Big Data and data science",
+    "intro": "Data projects covering streaming and predictive models."
+  },
+  "inprogress": {
+    "title": "In progress",
+    "intro": "What I am building right now, with the actual status of each stage.",
+    "roadmapTitle": "Roadmap",
+    "done": "Done",
+    "pending": "Pending",
+    "roadmapTodo": "TODO: roadmap stages with their real status.",
+    "learningTitle": "What I am learning",
+    "learningTodo": "TODO: current topics and study source."
+  },
+  "ai": {
+    "title": "AI-assisted development, directed by judgment",
+    "intro": "I use AI agents to implement. Design, architecture and review remain my decisions.",
+    "flowLabel": "Workflow",
+    "steps": {
+      "businessModel": "Business model",
+      "dataModeling": "Data modeling",
+      "architecture": "Architecture and infrastructure",
+      "specification": "Specification for the AI",
+      "implementation": "Implementation with Claude Code",
+      "review": "Review",
+      "reviewChecks": "Security · optimization · availability",
+      "testing": "Testing and deployment"
+    },
+    "evidenceTitle": "Evidence",
+    "evidence": {
+      "spec": "TODO: real spec from a project",
+      "correction": "TODO: a case where I corrected the AI and why",
+      "adr": "TODO: ADR (architecture decision record)"
+    }
+  },
+  "aiUsage": {
+    "label": "AI usage",
+    "author": "Mostly built by me.",
+    "partial": "I built part of the work myself and part with AI assistance.",
+    "assisted": "Assisted by AI agents. I defined the design, architecture, security and metrics.",
+    "consult": "No AI agents. I used AI only as a consultation tool, like a personalized Stack Overflow."
+  },
+  "databases": {
+    "title": "Databases and skills",
+    "honest": "I don't consider myself an expert DBA, but…",
+    "body": "TODO: describe what I can do with databases and the contexts where I have applied it.",
+    "evidenceTitle": "Evidence",
+    "evidenceBody": "TODO: evidence from Procex, Paymi and Colombia Energy Data.",
+    "explainTitle": "EXPLAIN before and after",
+    "explainTodo": "TODO: EXPLAIN block before and after a real optimization."
+  },
+  "timeline": {
+    "title": "Timeline",
+    "stages": {
+      "firstSteps": "First steps",
+      "backendPayments": "Backend and payments",
+      "data": "Data"
+    }
+  },
+  "about": {
+    "title": "About",
+    "body": "Backend developer with over 3 years of experience in Python, FastAPI, Django and PostgreSQL, with real payment systems experience and a move toward Data Engineering. Founder and CEO of Kibo.",
+    "languagesLabel": "Languages",
+    "languages": "Native Spanish · English B2",
+    "educationLabel": "Education",
+    "education": "Systems and Computer Engineering (IUE, in progress) · Software Programming Technician (SENA, 2021) · AWS certification (in progress)"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "For Data Engineer roles and for freelance data and backend work.",
+    "emailLabel": "Email",
+    "emailValue": "TODO: contact email",
+    "githubLabel": "GitHub",
+    "githubValue": "TODO: GitHub link"
+  },
+  "footer": {
+    "note": "Built with Astro.",
+    "backToTop": "Back to top"
+  },
+  "status": {
+    "production": "In production",
+    "complete": "Complete",
+    "inProgress": "In progress"
+  },
+  "role": {
+    "leadDeveloper": "Lead developer",
+    "founderCeo": "Founder and CEO",
+    "selfStudy": "Self-study"
+  }
+}

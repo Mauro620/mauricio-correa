@@ -1,0 +1,44 @@
+---
+import { getFeaturedProjects, getProjectsByCategory, getSkills, getTimeline } from '../../application/use-cases/index.ts';
+import type { Locale } from '../../domain/value-objects/index.ts';
+import { experienceRepository, projectRepository, skillRepository } from '../../infrastructure/content/index.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import About from './About.astro';
+import AIWorkflow from './AIWorkflow.astro';
+import BigData from './BigData.astro';
+import Contact from './Contact.astro';
+import Databases from './Databases.astro';
+import FeaturedProjects from './FeaturedProjects.astro';
+import Hero from './Hero.astro';
+import InProgress from './InProgress.astro';
+import Proof from './Proof.astro';
+import Timeline from './Timeline.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+
+const [featured, bigdata, inProgress, stages, skills] = await Promise.all([
+  getFeaturedProjects(projectRepository, locale),
+  getProjectsByCategory(projectRepository, 'bigdata', locale),
+  getProjectsByCategory(projectRepository, 'in-progress', locale),
+  getTimeline(experienceRepository, locale),
+  getSkills(skillRepository),
+]);
+const experiences = stages.flatMap((s) => s.experiences);
+---
+
+<BaseLayout locale={locale} path={path}>
+  <Hero locale={locale} />
+  <Proof locale={locale} experiences={experiences} skills={skills} />
+  <FeaturedProjects locale={locale} projects={featured} />
+  <BigData locale={locale} projects={bigdata} />
+  <InProgress locale={locale} projects={inProgress} />
+  <AIWorkflow locale={locale} />
+  <Databases locale={locale} skills={skills} />
+  <Timeline locale={locale} stages={stages} />
+  <About locale={locale} />
+  <Contact locale={locale} />
+</BaseLayout>

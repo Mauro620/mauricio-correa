@@ -1,0 +1,26 @@
+---
+import type { Skill } from '../../domain/entities/index.ts';
+import type { Locale } from '../../domain/value-objects/index.ts';
+import { t } from '../../i18n/index.ts';
+import SkillCard from '../components/cards/SkillCard.astro';
+import Section from '../components/primitives/Section.astro';
+
+interface Props {
+  locale: Locale;
+  skills: readonly Skill[];
+}
+const { locale, skills } = Astro.props;
+---
+
+<Section id="databases" title={t(locale, 'databases.title')} intro={t(locale, 'databases.honest')}>
+  <p class="todo max-w-2xl">{t(locale, 'databases.body')}</p>
+  <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {skills.map((s) => <SkillCard skill={s} />)}
+  </ul>
+  <h3 class="eyebrow mt-12 mb-3">{t(locale, 'databases.evidenceTitle')}</h3>
+  <p class="todo">{t(locale, 'databases.evidenceBody')}</p>
+  <h3 class="eyebrow mt-10 mb-3">{t(locale, 'databases.explainTitle')}</h3>
+  <pre class="overflow-x-auto rounded-lg border border-border bg-surface p-4 font-mono text-sm text-muted"><code>EXPLAIN ANALYZE
+SELECT …</code></pre>
+  <p class="todo mt-2">{t(locale, 'databases.explainTodo')}</p>
+</Section>

@@ -1,0 +1,29 @@
+---
+import type { Experience } from '../../../domain/entities/index.ts';
+import { t } from '../../../i18n/index.ts';
+import GlowSurface from '../primitives/GlowSurface.astro';
+
+interface Props {
+  experience: Experience;
+}
+const { experience: e } = Astro.props;
+const { locale } = e;
+
+const fmt = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const month = (ym: string) => fmt.format(new Date(`${ym}-01T00:00:00Z`));
+const period = e.start
+  ? `${month(e.start)} –${e.end ? ` ${month(e.end)}` : ''}`
+  : null;
+---
+
+<GlowSurface as="li" class="card list-none">
+  <p class="eyebrow">
+    {period ?? <span class="todo">TODO:</span>}
+  </p>
+  <h4 class="text-xl font-semibold">{e.company}</h4>
+  <p class="text-sm text-text">{e.role}</p>
+  <p class="text-sm text-muted">{e.summary}</p>
+  <p class="mt-auto font-mono text-xs text-muted">
+    {t(locale, 'aiUsage.label')}: {t(locale, `aiUsage.${e.aiUsage}`)}
+  </p>
+</GlowSurface>

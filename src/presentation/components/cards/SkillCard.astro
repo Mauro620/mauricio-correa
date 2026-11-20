@@ -1,0 +1,13 @@
+---
+import type { Skill } from '../../../domain/entities/index.ts';
+import GlowSurface from '../primitives/GlowSurface.astro';
+
+interface Props {
+  skill: Skill;
+}
+const { skill } = Astro.props;
+---
+
+<GlowSurface as="li" class="card list-none gap-1">
+  <p class="font-mono text-base text-text">{skill.name}</p>
+</GlowSurface>

@@ -1,0 +1,45 @@
+---
+import type { Locale } from '../../../domain/value-objects/index.ts';
+import { localizedPath, t } from '../../../i18n/index.ts';
+import GlowSurface from '../primitives/GlowSurface.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import MobileMenu from './MobileMenu.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const ids = ['featured', 'bigdata', 'inprogress', 'ai', 'databases', 'timeline', 'about', 'contact'] as const;
+const items = ids.map((id) => ({ id, label: t(locale, `nav.${id}`) }));
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-border bg-bg/85 backdrop-blur">
+  <div class="wrap flex h-16 items-center justify-between gap-4">
+    <a href={localizedPath(locale, '/')} class="font-display text-lg font-semibold">
+      {t(locale, 'hero.name')}
+    </a>
+    <nav aria-label={t(locale, 'nav.label')} class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {
+          items.map((i) => (
+            <GlowSurface as="li" class="list-none rounded-md">
+              <a
+                href={`#${i.id}`}
+                data-section={i.id}
+                data-nav-link
+                class="block px-3 py-2 text-sm text-muted transition-colors aria-[current=true]:text-text hover:text-text"
+              >
+                {i.label}
+              </a>
+            </GlowSurface>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <LanguageSwitch locale={locale} path={path} />
+      <MobileMenu locale={locale} items={items} />
+    </div>
+  </div>
+</header>

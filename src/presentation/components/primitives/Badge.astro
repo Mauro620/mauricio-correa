@@ -1,0 +1,22 @@
+---
+import { t } from '../../../i18n/index.ts';
+import type { Locale, ProjectRole, ProjectStatus } from '../../../domain/value-objects/index.ts';
+
+interface Props {
+  locale: Locale;
+  status: ProjectStatus;
+  role: ProjectRole;
+}
+const { locale, status, role } = Astro.props;
+const dot = { production: 'bg-success', complete: 'bg-info', 'in-progress': 'bg-warning' }[status];
+const text = { production: 'text-success', complete: 'text-info', 'in-progress': 'text-warning' }[status];
+const camel = (s: string) => s.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
+---
+
+<p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+  <span class:list={['inline-flex items-center gap-1.5', text]}>
+    <span class:list={['size-2 rounded-full', dot]} aria-hidden="true"></span>
+    {t(locale, `status.${camel(status)}`)}
+  </span>
+  <span class="text-muted">{t(locale, `role.${camel(role)}`)}</span>
+</p>

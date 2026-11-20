@@ -1,0 +1,49 @@
+---
+import type { Locale } from '../../domain/value-objects/index.ts';
+import { localizedPath, t } from '../../i18n/index.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  path: string;
+}
+
+const { title, description, locale, path } = Astro.props;
+// Astro.site comes from astro.config.mjs, which does not set `site` yet. Without it,
+// absolute URLs cannot be built, so canonical, hreflang, og:url and og:image are skipped.
+const site = Astro.site;
+const absolute = (localized: string): string | undefined =>
+  site ? new URL(localized, site).href : undefined;
+const canonical = absolute(localizedPath(locale, path));
+const ogLocale = locale === 'es' ? 'es_CO' : 'en_US';
+const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_CO';
+// TODO: asset pendiente public/og/default.png (1200x630)
+const ogImage = absolute('/og/default.png');
+const siteName = t(locale, 'meta.siteName');
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{canonical && <link rel="canonical" href={canonical} />}
+{
+  site && (
+    <>
+      <link rel="alternate" hreflang="es" href={absolute(localizedPath('es', path))} />
+      <link rel="alternate" hreflang="en" href={absolute(localizedPath('en', path))} />
+      <link rel="alternate" hreflang="x-default" href={absolute(localizedPath('es', path))} />
+    </>
+  )
+}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:locale:alternate" content={ogLocaleAlternate} />
+{canonical && <meta property="og:url" content={canonical} />}
+{ogImage && <meta property="og:image" content={ogImage} />}
+<meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{ogImage && <meta name="twitter:image" content={ogImage} />}
