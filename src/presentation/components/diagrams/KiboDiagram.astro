@@ -1,0 +1,59 @@
+---
+import type { Locale } from '../../../domain/value-objects/index.ts';
+import { t } from '../../../i18n/index.ts';
+import ArchitectureDiagram from './ArchitectureDiagram.astro';
+import type { DiagramEdge, DiagramGroup, DiagramNode } from './ArchitectureDiagram.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const todoEvolutionHost = t(locale, 'diagram.kibo.todoEvolutionHost');
+
+const nodes: DiagramNode[] = [
+  { id: 'customer', x: 10, y: 135, w: 160, h: 60, label: t(locale, 'diagram.kibo.customer') },
+  { id: 'whatsapp', x: 190, y: 135, w: 150, h: 60, label: 'WhatsApp' },
+  { id: 'meta', x: 410, y: 28, w: 170, h: 60, label: 'Meta Cloud API', sub: 'WhatsApp', kind: 'external' },
+  { id: 'evolution', x: 410, y: 135, w: 150, h: 60, label: 'Evolution API', sub: todoEvolutionHost, subTodo: true },
+  { id: 'backend', x: 620, y: 135, w: 150, h: 200, label: 'FastAPI', sub: 'monorepo' },
+  { id: 'db', x: 800, y: 135, w: 150, h: 60, label: 'PostgreSQL' },
+  { id: 'volume', x: 800, y: 225, w: 150, h: 60, label: t(locale, 'diagram.kibo.waData') },
+  { id: 'llm', x: 800, y: 395, w: 150, h: 60, label: 'LLM', sub: t(locale, 'diagram.kibo.todoProvider'), subTodo: true, kind: 'external' },
+  { id: 'openai', x: 800, y: 475, w: 150, h: 60, label: 'OpenAI', sub: t(locale, 'diagram.kibo.todoModel'), subTodo: true, kind: 'external' },
+  { id: 'owner', x: 10, y: 415, w: 160, h: 60, label: t(locale, 'diagram.kibo.owner') },
+  { id: 'crm', x: 410, y: 415, w: 150, h: 60, label: t(locale, 'diagram.kibo.crm'), sub: 'Next.js' },
+  { id: 'visitor', x: 10, y: 495, w: 160, h: 60, label: t(locale, 'diagram.kibo.visitor') },
+  { id: 'landings', x: 410, y: 495, w: 150, h: 60, label: t(locale, 'diagram.kibo.landings'), sub: 'Astro' },
+];
+const edges: DiagramEdge[] = [
+  { from: 'customer', to: 'whatsapp', flow: true, both: true },
+  { from: 'whatsapp', to: 'evolution', flow: true, both: true },
+  { from: 'whatsapp', to: 'meta', planned: true, both: true },
+  { from: 'evolution', to: 'backend', flow: true, both: true },
+  { from: 'meta', to: 'backend', planned: true, both: true },
+  { from: 'backend', to: 'db', flow: true },
+  { from: 'backend', to: 'volume' },
+  { from: 'backend', to: 'llm' },
+  { from: 'backend', to: 'openai' },
+  { from: 'owner', to: 'crm', flow: true },
+  { from: 'crm', to: 'backend', flow: true },
+  { from: 'visitor', to: 'landings' },
+];
+const groups: DiagramGroup[] = [
+  { label: 'Railway', x: 392, y: 108, w: 568, h: 250 },
+  { label: 'Cloudflare', x: 392, y: 385, w: 186, h: 190 },
+];
+---
+
+<ArchitectureDiagram
+  locale={locale}
+  id="kibo"
+  title={t(locale, 'diagram.kibo.title')}
+  desc={t(locale, 'diagram.kibo.desc')}
+  width={960}
+  height={590}
+  nodes={nodes}
+  edges={edges}
+  groups={groups}
+/>

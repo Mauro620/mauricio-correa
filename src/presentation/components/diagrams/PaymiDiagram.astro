@@ -1,0 +1,40 @@
+---
+import type { Locale } from '../../../domain/value-objects/index.ts';
+import { t } from '../../../i18n/index.ts';
+import ArchitectureDiagram from './ArchitectureDiagram.astro';
+import type { DiagramEdge, DiagramGroup, DiagramNode } from './ArchitectureDiagram.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const nodes: DiagramNode[] = [
+  { id: 'user', x: 10, y: 130, w: 140, h: 64, label: t(locale, 'diagram.paymi.user') },
+  { id: 'pwa', x: 200, y: 130, w: 150, h: 64, label: 'React PWA' },
+  { id: 'api', x: 390, y: 130, w: 150, h: 64, label: 'FastAPI', sub: 'REST' },
+  { id: 'db', x: 580, y: 130, w: 150, h: 64, label: 'PostgreSQL' },
+  { id: 'cloudinary', x: 300, y: 300, w: 170, h: 64, label: 'Cloudinary', sub: t(locale, 'diagram.paymi.images'), kind: 'external' },
+  { id: 'resend', x: 510, y: 300, w: 170, h: 64, label: 'Resend', sub: t(locale, 'diagram.paymi.emails'), kind: 'external' },
+];
+const edges: DiagramEdge[] = [
+  { from: 'user', to: 'pwa', flow: true },
+  { from: 'pwa', to: 'api', flow: true },
+  { from: 'api', to: 'db', flow: true },
+  { from: 'api', to: 'cloudinary' },
+  { from: 'api', to: 'resend' },
+];
+const groups: DiagramGroup[] = [{ label: 'Railway', x: 180, y: 70, w: 570, h: 170 }];
+---
+
+<ArchitectureDiagram
+  locale={locale}
+  id="paymi"
+  title={t(locale, 'diagram.paymi.title')}
+  desc={t(locale, 'diagram.paymi.desc')}
+  width={760}
+  height={390}
+  nodes={nodes}
+  edges={edges}
+  groups={groups}
+/>
