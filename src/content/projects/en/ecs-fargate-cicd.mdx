@@ -1,0 +1,30 @@
+---
+title: 'ECS Fargate CI/CD with Terraform'
+tldr: 'AWS deployment of a containerized app: ECS Fargate behind an ALB, CPU-based autoscaling and a CI/CD pipeline with manual approval. Infrastructure 100% in Terraform.'
+status: complete
+role: 'self-study'
+category: featured
+featuredOrder: 4
+stack: ['Terraform', 'AWS ECS Fargate', 'ALB', 'ECR', 'CodePipeline', 'CodeBuild', 'CloudWatch', 'Docker']
+---
+
+## Problem
+
+Take a containerized app to AWS with a near-production setup: high availability, autoscaling and continuous deployment from GitHub, with no manual console steps.
+
+## Solution
+
+Push to GitHub → CodePipeline → CodeBuild (image to ECR) → manual approval → rolling deploy on ECS Fargate (2 to 4 tasks across 2 zones) behind an Application Load Balancer. Remote Terraform state in S3.
+
+- **Fargate instead of EC2:** no servers to patch.
+- **Clear ownership:** Terraform ignores task count and image version; autoscaling and the pipeline own each one, so an `apply` never rolls back a deploy.
+- **Zero-downtime deploys:** 100% of healthy tasks stay up while the new version rolls out.
+- **Minimal, cheap networking:** public IPs on tasks instead of a NAT Gateway; the security group only admits traffic from the ALB.
+- **Images scanned** on push to ECR, with a lifecycle policy.
+
+**What failed:** to test autoscaling I generated load through ECS Exec, but the process died when the session closed, even with `nohup`. The session kills the whole process group; I fixed it by keeping the session open, one task per terminal.
+
+## Result
+
+- 28 AWS resources defined in Terraform and automatic deploys on every push.
+- Autoscaling tested: under CPU load the service scales from 2 to 4 tasks.

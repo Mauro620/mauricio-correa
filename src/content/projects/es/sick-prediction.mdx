@@ -4,37 +4,21 @@ tldr: 'CNN que clasifica imágenes histopatológicas de pulmón y colon en 5 cla
 status: complete
 role: 'lead-developer'
 category: bigdata
-stack: ['Python', 'TensorFlow', 'Gradio', 'Twilio', 'Docker']
-aiUsage: assisted
+stack: ['Python', 'TensorFlow', 'Gradio', 'Twilio', 'Docker', 'Git']
+repo: 'https://github.com/Mauro620/BigData-SickPrediction'
 ---
 
 ## Problema
 
-TODO: describir el problema clínico o de investigación que motiva el clasificador.
+Apoyar la detección de cáncer de pulmón y colon a partir de imágenes histopatológicas, distinguiendo tejido benigno de tres tipos de carcinoma.
 
-## Arquitectura
+## Solución
 
-CNN (TensorFlow) entrenada con 25.000 imágenes histopatológicas de pulmón y colon (5 clases), servida en una app web con Gradio. Alertas SMS vía Twilio. Todo contenerizado con Docker.
+- CNN en TensorFlow entrenada con el dataset público de 25.000 imágenes (5 clases) de Kaggle.
+- Interfaz web en Gradio para subir una imagen y ver la predicción.
+- Alerta por SMS con Twilio cuando el resultado es maligno.
+- Entrenamiento y app separados en perfiles de Docker Compose, con credenciales fuera del código.
 
-TODO: diagrama con `ArchitectureDiagram`.
+## Resultado
 
-## Decisiones y trade-offs
-
-- CNN con TensorFlow sobre el conjunto de 25.000 imágenes (5 clases).
-- Interfaz en Gradio para probar el modelo desde el navegador.
-- Alertas por SMS con Twilio.
-
-TODO: costos y trade-offs de cada decisión.
-
-## Qué falló y cómo lo resolví
-
-TODO: un fallo real y su corrección.
-
-## Resultados
-
-TODO: métricas medidas (exactitud, sensibilidad por clase). No inventar cifras.
-
-## Enlaces
-
-- Repositorio: https://github.com/Mauro620/BigData-SickPrediction
-- TODO: video demo (`public/media/`) y/o YouTube no listado.
+Clasificador funcional de 5 clases, servido en una app web contenerizada que se levanta con un solo comando.

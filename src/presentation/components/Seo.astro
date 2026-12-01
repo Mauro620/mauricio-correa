@@ -18,7 +18,6 @@ const absolute = (localized: string): string | undefined =>
 const canonical = absolute(localizedPath(locale, path));
 const ogLocale = locale === 'es' ? 'es_CO' : 'en_US';
 const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_CO';
-// TODO: asset pendiente public/og/default.png (1200x630)
 const ogImage = absolute('/og/default.png');
 const siteName = t(locale, 'meta.siteName');
 const email = t(locale, 'contact.emailValue');

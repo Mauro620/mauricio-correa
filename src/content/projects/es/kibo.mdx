@@ -6,40 +6,34 @@ role: 'founder-ceo'
 category: featured
 featuredOrder: 3
 logo: '/logos/kibo.svg'
-stack: ['Monorepo', 'FastAPI', 'PostgreSQL', 'Evolution API', 'Next.js', 'Astro', 'OpenAI', 'Cloudflare', 'Railway', 'TODO: proveedor del LLM principal']
-aiUsage: assisted
+media:
+  loop: '/media/kibo/loop'
+  poster: '/media/kibo/loop-poster.jpg'
+  demo: '/media/kibo/demo.mp4'
+  demoPoster: '/media/kibo/demo-poster.jpg'
+stack: ['Monorepo', 'FastAPI', 'PostgreSQL', 'Evolution API', 'Next.js', 'Astro', 'TypeSafe JEV', 'OpenAI GPT-4o mini', 'Cloudflare', 'Railway', 'Git', 'Docker']
 ---
 
 ## Problema
 
-Automatizar agendas y reservas de negocios pequeños que atienden a sus clientes por WhatsApp.
+Los negocios de servicios pequeños pierden citas porque responden WhatsApp a mano y nadie recuerda ni confirma. Kibo atiende ese WhatsApp, agenda y recuerda por ellos.
 
-TODO: describir el problema real con un caso de cliente.
+## Solución
 
-## Arquitectura
+Monorepo con backend FastAPI y PostgreSQL, app/CRM en Next.js y landings en Astro, desplegado en Railway y Cloudflare.
 
-Cliente final ↔ WhatsApp ↔ Evolution API (activa) y Meta WhatsApp Cloud API (en integración) ↔ backend FastAPI (monorepo) → PostgreSQL, volumen de datos de WhatsApp, LLM principal (`TODO: proveedor`) y OpenAI (`TODO: modelo`). El dueño del negocio usa la app/CRM en Next.js para agenda y reservas. El visitante llega a las landings en Astro. Next.js y Astro corren en Cloudflare; FastAPI, PostgreSQL, el volumen y Evolution API en Railway (`TODO: confirmar que Evolution corre en Railway`).
+- **Multi-tenant estricto:** cada consulta filtra por negocio y el negocio sale del token, nunca del mensaje.
+- **Cero dobles reservas desde la base de datos:** una restricción `EXCLUDE` sobre rangos de tiempo por profesional; el choque se responde como conflicto, no como error.
+- **Jobs seguros con varias réplicas:** recordatorios, lista de espera y cola de salida de WhatsApp toman trabajo con `FOR UPDATE SKIP LOCKED`.
+- **Webhooks idempotentes:** cada evento de WhatsApp se procesa una sola vez aunque el proveedor lo reenvíe.
+- **IA acotada:** un clasificador con confianza calibrada decide la intención; si duda, pasa a un humano. El texto generado nunca cambia el flujo de la reserva.
+- **Protección del número:** tope diario de mensajes proactivos según la antigüedad del canal y envíos espaciados, para evitar bloqueos de WhatsApp.
 
+**Lo que falló:** con Evolution API el bot llegó a responderse a sí mismo, porque el remitente del webhook era el número propio de la instancia. Ahora el remitente se resuelve con una cadena de campos alternativos y hay test de regresión.
 
-## Decisiones y trade-offs
+## Resultado
 
-- Monorepo con backend FastAPI, app/CRM y landings.
-- Evolution API para WhatsApp en negocios pequeños, mientras se integra la API oficial de Meta.
-- Volumen dedicado para los datos de WhatsApp.
-
-TODO: motivo y costo de cada decisión.
-
-## Qué falló y cómo lo resolví
-
-TODO: un fallo real y su corrección.
-
-## Resultados
-
-- v1.9.0 en producción desde el 2026-10-20.
-- 6 usuarios, 70 agendas gestionadas automáticamente y ~10 agendas rescatadas (`TODO: definir "rescatada" en una frase`).
-- 1 negocio usando reservas (en prueba).
-
-## Enlaces
-
-- Repositorio: privado, sin enlace.
-- TODO: video demo (`public/media/`).
+- v1.9.0 en producción desde el 20 de octubre de 2026: 6 negocios (un spa de uñas, una barbería, un centro estético y un consultorio odontológico, entre otros), 70 agendas gestionadas automáticamente y ~10 rescatadas (espacios liberados que Kibo ofreció a la lista de espera).
+- Más de 1.800 tests automatizados y 94 migraciones.
+- Prueba de estrés: 296 mensajes por minuto sin pérdidas, con p95 de 2,3 s por turno.
+- Código privado; el demo está al inicio de esta página.

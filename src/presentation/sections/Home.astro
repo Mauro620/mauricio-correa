@@ -4,14 +4,11 @@ import type { Locale } from '../../domain/value-objects/index.ts';
 import { experienceRepository, projectRepository, skillRepository } from '../../infrastructure/content/index.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import About from './About.astro';
-import AIWorkflow from './AIWorkflow.astro';
-import BigData from './BigData.astro';
 import Contact from './Contact.astro';
-import Databases from './Databases.astro';
 import FeaturedProjects from './FeaturedProjects.astro';
 import Hero from './Hero.astro';
-import InProgress from './InProgress.astro';
 import Proof from './Proof.astro';
+import Skills from './Skills.astro';
 import Timeline from './Timeline.astro';
 
 interface Props {
@@ -20,25 +17,23 @@ interface Props {
 }
 const { locale, path } = Astro.props;
 
-const [featured, bigdata, inProgress, stages, skills] = await Promise.all([
+const [featured, bigdata, inProgress, experiences, skills] = await Promise.all([
   getFeaturedProjects(projectRepository, locale),
   getProjectsByCategory(projectRepository, 'bigdata', locale),
   getProjectsByCategory(projectRepository, 'in-progress', locale),
   getTimeline(experienceRepository, locale),
   getSkills(skillRepository),
 ]);
-const experiences = stages.flatMap((s) => s.experiences);
+// Una sola grilla: destacados, luego datos, luego en construcción.
+const projects = [...featured, ...bigdata, ...inProgress];
 ---
 
 <BaseLayout locale={locale} path={path}>
-  <Hero locale={locale} />
+  <Hero locale={locale} projects={projects} />
   <Proof locale={locale} experiences={experiences} skills={skills} />
-  <FeaturedProjects locale={locale} projects={featured} />
-  <BigData locale={locale} projects={bigdata} />
-  <InProgress locale={locale} projects={inProgress} />
-  <AIWorkflow locale={locale} />
-  <Databases locale={locale} skills={skills} />
-  <Timeline locale={locale} stages={stages} />
+  <FeaturedProjects locale={locale} projects={projects} />
+  <Skills locale={locale} skills={skills} />
+  <Timeline locale={locale} experiences={experiences} />
   <About locale={locale} />
   <Contact locale={locale} />
 </BaseLayout>

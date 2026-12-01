@@ -3,6 +3,7 @@ import '../styles/global.css';
 import type { Locale } from '../../domain/value-objects/index.ts';
 import { t } from '../../i18n/index.ts';
 import Seo from '../components/Seo.astro';
+import BackgroundField from '../components/primitives/BackgroundField.astro';
 import Navbar from '../components/navigation/Navbar.astro';
 
 interface Props {
@@ -29,6 +30,7 @@ const { locale, path, title, description } = Astro.props;
     />
   </head>
   <body>
+    <BackgroundField />
     <a href="#main" class="skip-link">{t(locale, 'skip.toContent')}</a>
     <Navbar locale={locale} path={path} />
     <main id="main">

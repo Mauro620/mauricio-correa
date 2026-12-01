@@ -1,34 +1,29 @@
 ---
 title: 'Colombia Energy Data'
-tldr: 'TODO: one-line summary (problem + result).'
+tldr: 'PostgreSQL database of the Colombian energy system built from XM, UPME and IDEAM open data, migrated to AWS RDS with Terraform.'
 status: in-progress
 role: 'lead-developer'
 category: featured
 featuredOrder: 2
-stack: ['Python', 'SQL']
-aiUsage: assisted
+stack: ['PostgreSQL', 'SQL', 'Python', 'Terraform', 'AWS RDS', 'Docker', 'GitHub Actions']
+repo: 'https://github.com/Mauro620/energy-colombia'
 ---
 
 ## Problem
 
-TODO: describe the real problem.
+Official data on Colombia's power sector (generation, capacity, weather) is spread across several sources with different formats and granularities. The goal: one reliable model to analyze it.
 
-## Architecture
+## Solution
 
-TODO: diagram (placeholder asset: `public/media/placeholder-diagram.svg`).
+Python extractors store untouched raw data with a manifest and hash. Numbered, idempotent SQL scripts load staging, then the model (quarantining rejected rows), then analytical views. The database is then migrated to AWS RDS with Terraform.
 
-## Decisions and trade-offs
+- **Two separate fact tables** (daily SCADA and hourly settlement): only 85 of 381 plants match across sources, so they are never summed.
+- **Capacity as validity ranges** (`daterange` + `EXCLUDE`), so the database rejects overlaps.
+- **Low-cost cloud security:** a public subnet limited to one IP, mandatory SSL and the password in Secrets Manager, instead of a bastion or NAT.
+- **Logical replication** from RDS to a local subscriber, and scheduled IDEAM loads with GitHub Actions.
 
-TODO: key decisions and their costs.
+## Result
 
-## What failed and how I fixed it
-
-TODO: one real failure and its fix.
-
-## Results
-
-TODO: measured metrics. No figures invented.
-
-## Links
-
-TODO: repository, video demo (`public/media/`) and/or unlisted YouTube video.
+- 32 tables; 12.8M hourly rows consolidated into 2.7M; 55 of 55 rule tests passing; 0 duplicates, orphans or overlaps.
+- Full load in ~14 minutes.
+- In progress: roles and permissions, monitoring and tuning.

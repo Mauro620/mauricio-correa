@@ -1,31 +1,87 @@
 ---
+import type { Project } from '../../domain/entities/index.ts';
 import type { Locale } from '../../domain/value-objects/index.ts';
-import { t } from '../../i18n/index.ts';
+import { localizedPath, t } from '../../i18n/index.ts';
 import Button from '../components/primitives/Button.astro';
 
 interface Props {
   locale: Locale;
+  projects: readonly Project[];
 }
-const { locale } = Astro.props;
+const { locale, projects } = Astro.props;
+
+const ACCENTS = ['#E5172F', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#06B6D4'];
+const items = projects.map((p, i) => ({
+  label: p.title.split(' — ')[0],
+  // Los TODO de contenido no se pintan en la portada.
+  tldr: p.tldr.startsWith('TODO') ? '' : p.tldr,
+  accent: ACCENTS[i % ACCENTS.length],
+  poster: p.media?.poster,
+}));
 ---
 
 <section
   id="hero"
   data-section="hero"
   aria-labelledby="hero-title"
-  class="flex min-h-svh items-center pt-24 pb-16"
+  class="flex min-h-svh flex-col pt-24 pb-10"
 >
-  <div class="wrap">
-    <p class="eyebrow mb-5">{t(locale, 'hero.location')}</p>
-    <h1 id="hero-title" class="text-5xl sm:text-7xl md:text-8xl">{t(locale, 'hero.name')}</h1>
-    <p class="mt-6 max-w-2xl text-xl text-muted md:text-2xl">{t(locale, 'hero.role')}</p>
-    <div class="mt-10 flex flex-wrap gap-3">
+  <div class="wrap grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+    <div>
+      <p class="eyebrow mb-4">{t(locale, 'hero.location')}</p>
+      <h1 id="hero-title" class="text-5xl sm:text-6xl md:text-7xl">{t(locale, 'hero.name')}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted md:text-xl">{t(locale, 'hero.role')}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
       <Button href="#featured">{t(locale, 'hero.ctaProjects')}</Button>
       <Button href={`/cv/CV-${locale}.pdf`} variant="secondary" download={`CV-${locale}.pdf`}>{t(locale, 'hero.ctaCv')}</Button>
       <Button href="#contact" variant="secondary">{t(locale, 'hero.ctaContact')}</Button>
     </div>
-    <div class="mt-16" role="img" aria-label={t(locale, 'hero.pipelineLabel')}>
-      <canvas data-motion="hero-pipeline" class="block h-40 w-full" aria-hidden="true"></canvas>
-    </div>
+  </div>
+
+  <div
+    data-motion="hero-ribbon"
+    data-items={JSON.stringify(items)}
+    role="group"
+    aria-label={t(locale, 'hero.ribbonLabel')}
+    class="ribbon relative mt-8 min-h-[22rem] w-full flex-1 touch-pan-y select-none overflow-x-clip"
+  >
+    <canvas class="absolute inset-0 block size-full" aria-hidden="true"></canvas>
+    {projects.map((p, i) => (
+      <a
+        data-ribbon-item
+        href={localizedPath(locale, `/proyectos/${p.slug}`)}
+        aria-label={`${p.title}. ${p.tldr.startsWith('TODO') ? '' : p.tldr}`}
+        tabindex={i === 0 ? 0 : -1}
+        draggable="false"
+        class="absolute rounded-[20px]"
+        style="left:0;top:0;width:0;height:0"
+      ></a>
+    ))}
   </div>
 </section>
+
+<style>
+  /* Sin WebGL: los enlaces pasan a ser una fila de botones normales. */
+  .ribbon[data-fallback] {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0.75rem;
+    padding-inline: 1.25rem;
+  }
+  .ribbon[data-fallback] canvas {
+    display: none;
+  }
+  .ribbon[data-fallback] a {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+  }
+  .ribbon[data-fallback] a::before {
+    content: attr(aria-label);
+  }
+</style>

@@ -1,13 +1,11 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import {
-  AI_USAGES,
   PROJECT_CATEGORIES,
   PROJECT_ROLES,
   PROJECT_STATUSES,
   SKILL_CATEGORIES,
   SKILL_LEVELS,
-  TIMELINE_STAGES,
 } from './domain/value-objects/index.ts';
 
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
@@ -22,8 +20,19 @@ const projects = defineCollection({
     category: z.enum(PROJECT_CATEGORIES),
     featuredOrder: z.number().int().positive().optional(),
     stack: z.array(z.string()),
-    aiUsage: z.enum(AI_USAGES),
+    /** Public repository URL; omit for private/confidential code. */
+    repo: z.string().url().optional(),
     logo: z.string().startsWith('/').optional(),
+    media: z
+      .object({
+        /** Short muted loop, path without extension (expects .webm + .mp4). */
+        loop: z.string().startsWith('/').optional(),
+        poster: z.string().startsWith('/').optional(),
+        /** Full demo video (.mp4 path) shown with controls on the case study. */
+        demo: z.string().startsWith('/').optional(),
+        demoPoster: z.string().startsWith('/').optional(),
+      })
+      .optional(),
   }),
 });
 
@@ -32,11 +41,10 @@ const experience = defineCollection({
   schema: z.object({
     company: z.string(),
     role: z.string(),
-    stage: z.enum(TIMELINE_STAGES),
     start: yearMonth.optional(),
     end: yearMonth.optional(),
+    stack: z.array(z.string()).optional(),
     summary: z.string(),
-    aiUsage: z.enum(AI_USAGES),
   }),
 });
 

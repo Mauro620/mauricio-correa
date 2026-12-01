@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Experience, Project } from '../entities/index.ts';
-import { groupByStage, monthsOfExperience, orderFeatured } from './index.ts';
+import { sortByRecent, monthsOfExperience, orderFeatured } from './index.ts';
 
 const exp = (o: Partial<Experience>): Experience => ({
-  id: 'x', locale: 'es', company: 'c', role: 'r', stage: 'data', summary: '', aiUsage: 'author', ...o,
+  id: 'x', locale: 'es', company: 'c', role: 'r', summary: '', ...o,
 });
 const proj = (o: Partial<Project>): Project => ({
   slug: 's', locale: 'es', title: 't', tldr: '', status: 'production', role: 'lead-developer',
-  category: 'featured', stack: [], aiUsage: 'author', ...o,
+  category: 'featured', stack: [], ...o,
 });
 
 test('orderFeatured: only featured, by featuredOrder, unordered last', () => {
@@ -21,14 +21,15 @@ test('orderFeatured: only featured, by featuredOrder, unordered last', () => {
   assert.deepEqual(out.map((p) => p.slug), ['a', 'b', 'c']);
 });
 
-test('groupByStage: canonical order, drops empty stages, sorts by start', () => {
-  const out = groupByStage([
-    exp({ id: '2', stage: 'data', start: '2024-11' }),
-    exp({ id: '1b', stage: 'backend-payments', start: '2023-01' }),
-    exp({ id: '1a', stage: 'backend-payments', start: '2022-11' }),
+test('sortByRecent: current roles first, then latest end, ties by start', () => {
+  const out = sortByRecent([
+    exp({ id: 'old', start: '2022-11', end: '2023-05' }),
+    exp({ id: 'cur-a', start: '2026-10' }),
+    exp({ id: 'mid', start: '2025-03', end: '2025-12' }),
+    exp({ id: 'mid-late', start: '2025-07', end: '2025-12' }),
+    exp({ id: 'cur-b', start: '2026-11' }),
   ]);
-  assert.deepEqual(out.map((s) => s.id), ['backend-payments', 'data']);
-  assert.deepEqual(out[0].experiences.map((e) => e.id), ['1a', '1b']);
+  assert.deepEqual(out.map((e) => e.id), ['cur-b', 'cur-a', 'mid-late', 'mid', 'old']);
 });
 
 test('monthsOfExperience: counts overlaps once, ignores undated, open end uses now', () => {

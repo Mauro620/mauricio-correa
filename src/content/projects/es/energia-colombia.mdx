@@ -1,34 +1,29 @@
 ---
 title: 'Datos de Energía en Colombia'
-tldr: 'TODO: resumen de una línea (problema + resultado).'
+tldr: 'Base de datos del sistema energético colombiano en PostgreSQL con datos abiertos de XM, UPME e IDEAM, migrada a AWS RDS con Terraform.'
 status: in-progress
 role: 'lead-developer'
 category: featured
 featuredOrder: 2
-stack: ['Python', 'SQL']
-aiUsage: assisted
+stack: ['PostgreSQL', 'SQL', 'Python', 'Terraform', 'AWS RDS', 'Docker', 'GitHub Actions']
+repo: 'https://github.com/Mauro620/energy-colombia'
 ---
 
 ## Problema
 
-TODO: describir el problema real.
+Los datos oficiales del sector eléctrico colombiano (generación, capacidad, clima) están repartidos en varias fuentes, con formatos y granularidades distintas. El objetivo: un modelo único y confiable para analizarlos.
 
-## Arquitectura
+## Solución
 
-TODO: diagrama (asset de marcador: `public/media/placeholder-diagram.svg`).
+Extractores en Python guardan los datos crudos sin modificar, con manifiesto y hash. Scripts SQL numerados e idempotentes cargan staging, luego el modelo (con cuarentena de filas rechazadas) y por último vistas analíticas. Después se migra a AWS RDS con Terraform.
 
-## Decisiones y trade-offs
+- **Dos tablas de hechos separadas** (SCADA diario y liquidación horaria): solo 85 de 381 plantas coinciden entre fuentes, así que nunca se suman.
+- **Capacidad como rangos de vigencia** (`daterange` + `EXCLUDE`), lo que impide solapes desde la base de datos.
+- **Seguridad en la nube a bajo costo:** subred pública limitada a una IP, SSL obligatorio y contraseña en Secrets Manager, en lugar de bastion o NAT.
+- **Replicación lógica** de RDS hacia un suscriptor local y carga programada de datos de IDEAM con GitHub Actions.
 
-TODO: decisiones de peso y sus costos.
+## Resultado
 
-## Qué falló y cómo lo resolví
-
-TODO: un fallo real y su corrección.
-
-## Resultados
-
-TODO: métricas medidas. No inventar cifras.
-
-## Enlaces
-
-TODO: repo, demo en video (`public/media/`) y/o YouTube no listado.
+- 32 tablas; 12,8 M filas horarias consolidadas en 2,7 M; 55 de 55 pruebas de reglas en verde; 0 duplicados, huérfanos o solapes.
+- Carga completa en ~14 minutos.
+- En curso: roles y permisos, monitoreo y tuning.

@@ -17,11 +17,10 @@ const groups = SKILL_CATEGORIES.map((category) => ({
 })).filter((g) => g.items.length > 0);
 ---
 
-<Section id="databases" title={t(locale, 'databases.title')} intro={t(locale, 'databases.honest')}>
-  <p class="todo max-w-2xl">{t(locale, 'databases.body')}</p>
+<Section id="skills" title={t(locale, 'skills.title')} intro={t(locale, 'skills.intro')}>
   {
     groups.map((g) => (
-      <div class="mt-10">
+      <div class="mt-10 first:mt-0">
         <h3 class="eyebrow mb-3">{t(locale, `skills.categories.${g.category}`)}</h3>
         <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {g.items.map((s) => <SkillCard skill={s} locale={locale} />)}
@@ -29,19 +28,4 @@ const groups = SKILL_CATEGORIES.map((category) => ({
       </div>
     ))
   }
-  <h3 class="eyebrow mt-12 mb-3">{t(locale, 'databases.evidenceTitle')}</h3>
-  <p class="todo">{t(locale, 'databases.evidenceBody')}</p>
-  <h3 class="eyebrow mt-10 mb-3">{t(locale, 'databases.explainTitle')}</h3>
-  <div class="grid gap-4 md:grid-cols-2">
-    {
-      (['explainBefore', 'explainAfter'] as const).map((k) => (
-        <div>
-          <p class="mb-2 font-mono text-xs text-muted">{t(locale, `databases.${k}`)}</p>
-          <pre class="overflow-x-auto rounded-lg border border-border bg-surface p-4 font-mono text-sm text-muted"><code>EXPLAIN ANALYZE
-SELECT …</code></pre>
-        </div>
-      ))
-    }
-  </div>
-  <p class="todo mt-2">{t(locale, 'databases.explainTodo')}</p>
 </Section>

@@ -4,37 +4,27 @@ tldr: 'Real-time sentiment pipeline with Spark Structured Streaming, an NLP mode
 status: complete
 role: 'lead-developer'
 category: bigdata
-stack: ['Python', 'PySpark', 'Spark Structured Streaming', 'MongoDB', 'Flask', 'Power BI', 'Docker', 'Jenkins']
-aiUsage: assisted
+stack: ['Python', 'PySpark', 'Spark Structured Streaming', 'MongoDB', 'Flask', 'Power BI', 'Docker', 'Jenkins', 'Git']
+repo: 'https://github.com/Mauro620/SentimentsStream'
 ---
 
 ## Problem
 
-TODO: describe the real problem that sentiment analysis solves.
+Classify comments as positive, negative or neutral in near real time and have the results ready for a dashboard, with a complete Big Data pipeline.
 
-## Architecture
+## Solution
 
-Socket producer → PySpark (Spark Structured Streaming) → MongoDB, with raw / bronze / silver layers.
+A socket producer feeds Spark Structured Streaming in 5 s micro-batches. A PySpark ML model (TF-IDF + Naive Bayes, Spanish and English stopwords) classifies and stores into MongoDB. A Flask API exposes results, stats and predictions to Power BI.
 
-TODO: diagram with `ArchitectureDiagram`.
+- Clean Architecture in both the Spark service and the API.
+- A socket instead of Kafka to simulate streaming without extra infrastructure.
+- A versioned model, mounted read-only into the API.
+- Jenkins with lint, parallel unit tests, image builds, integration and a smoke test.
 
-## Decisions and trade-offs
+**What failed:** in CI, containers collided between runs because of fixed names, and the smoke test ran from the Jenkins host, outside the Docker network. I removed the fixed names, added volume cleanup and moved the smoke test into an ephemeral container inside the network.
 
-- NLP model in PySpark (tokenization, TF-IDF, Naive Bayes) with versioned artifacts and metrics.
-- Flask REST API with API-key authentication, serving predictions to Power BI dashboards.
-- Clean Architecture, Docker Compose and Jenkins CI running ruff, black and pytest on every build.
+## Result
 
-TODO: costs and trade-offs of each decision.
-
-## What failed and how I fixed it
-
-TODO: one real failure and its fix.
-
-## Results
-
-TODO: measured metrics. No invented figures.
-
-## Links
-
-- Repository: https://github.com/Mauro620/SentimentsStream
-- TODO: demo video (`public/media/`) and/or unlisted YouTube.
+- End-to-end pipeline running on Docker Compose with a Power BI dashboard.
+- 38 tests (unit and integration) across the API and Spark.
+- Lesson: the model scored 100% accuracy because the dataset had only 30 unique texts repeated, which means leakage between training and test. The next step is training on a real dataset.

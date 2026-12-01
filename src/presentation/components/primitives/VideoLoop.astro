@@ -1,15 +1,11 @@
 ---
-import type { Locale } from '../../../domain/value-objects/index.ts';
-import { t } from '../../../i18n/index.ts';
-
 interface Props {
-  /** Path without extension under /media, e.g. "/media/paymi". Absent = TODO placeholder. */
+  /** Path without extension under /media, e.g. "/media/paymi". Absent = neutral cover with the label. */
   src?: string;
   poster?: string;
   label: string;
-  locale: Locale;
 }
-const { src, poster, label, locale } = Astro.props;
+const { src, poster, label } = Astro.props;
 ---
 
 {
@@ -28,8 +24,11 @@ const { src, poster, label, locale } = Astro.props;
       <source src={`${src}.mp4`} type="video/mp4" />
     </video>
   ) : (
-    <div class="todo grid aspect-video w-full place-items-center rounded-lg border border-dashed border-border bg-surface-2 px-3 text-center">
-      {t(locale, 'case.videoTodo')}
+    <div
+      class="grid aspect-video w-full place-items-center rounded-lg border border-border bg-[radial-gradient(120%_90%_at_0%_0%,var(--surface-2),var(--surface))] px-6 text-center"
+      aria-hidden="true"
+    >
+      <span class="font-display text-2xl text-muted md:text-3xl">{label.split(' — ')[0]}</span>
     </div>
   )
 }

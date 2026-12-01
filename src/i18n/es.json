@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "Mauricio Correa",
     "homeTitle": "Mauricio Correa — Data Engineer",
-    "homeDescription": "Data Engineer con experiencia real en sistemas de pagos. Proyectos, trayectoria y uso de IA declarado con transparencia."
+    "homeDescription": "Data Engineer con experiencia en sistemas de pagos en producción: pipelines, modelado de datos y backend."
   },
   "skip": {
     "toContent": "Saltar al contenido"
@@ -10,10 +10,7 @@
   "nav": {
     "label": "Navegación principal",
     "featured": "Proyectos",
-    "bigdata": "Big Data",
-    "inprogress": "En construcción",
-    "ai": "IA",
-    "databases": "Bases de datos",
+    "skills": "Habilidades",
     "timeline": "Trayectoria",
     "about": "Sobre mí",
     "contact": "Contacto",
@@ -33,84 +30,26 @@
     "ctaProjects": "Ver proyectos",
     "ctaCv": "Descargar CV",
     "ctaContact": "Contacto",
-    "pipelineLabel": "Pipeline de datos: raw, bronze, silver y gold"
+    "ribbonLabel": "Proyectos: arrastra, usa las flechas izquierda y derecha o toca una tarjeta"
   },
   "proof": {
-    "title": "Credibilidad rápida",
+    "title": "En números",
     "yearsValue": "~3",
     "yearsLabel": "años en software de producción",
     "companiesLabel": "Empresas",
     "stackLabel": "Stack principal",
     "metric1Value": "~2.000",
-    "metric1Label": "usuarios de Paymi, en producción desde nov 2025",
+    "metric1Label": "empleados usan Paymi, en producción desde nov 2025",
     "metric2Value": "30+",
     "metric2Label": "comercios con integraciones de pasarela auditadas (Evertec)"
   },
   "featured": {
-    "title": "Proyectos destacados",
-    "intro": "Cada proyecto declara su estado, su rol y cuánto de su desarrollo fue asistido por IA.",
+    "title": "Proyectos",
+    "intro": "Del producto en producción al autoestudio: cada uno indica su estado y mi rol.",
     "viewCase": "Ver caso de estudio"
   },
-  "bigdata": {
-    "title": "Big Data y ciencia de datos",
-    "intro": "Proyectos de datos en streaming y modelos predictivos."
-  },
-  "inprogress": {
-    "title": "En construcción",
-    "intro": "Lo que estoy construyendo ahora, con el estado real de cada etapa.",
-    "roadmapTitle": "Roadmap",
-    "done": "Hecho",
-    "pending": "Pendiente",
-    "roadmapTodo": "TODO: etapas del roadmap con su estado real.",
-    "learningTitle": "Qué estoy aprendiendo",
-    "learningTodo": "TODO: temas en curso y fuente de estudio."
-  },
-  "ai": {
-    "title": "Desarrollo asistido por IA, dirigido por criterio",
-    "intro": "Uso agentes de IA para implementar. El diseño, la arquitectura y la revisión siguen siendo decisiones mías.",
-    "flowLabel": "Flujo de trabajo",
-    "steps": {
-      "businessModel": "Modelo de negocio",
-      "dataModeling": "Modelado de datos",
-      "architecture": "Arquitectura e infraestructura",
-      "specification": "Especificación para la IA",
-      "implementation": "Implementación con Claude Code",
-      "review": "Revisión",
-      "reviewChecks": "Seguridad · optimización · disponibilidad",
-      "testing": "Pruebas y despliegue"
-    },
-    "evidenceTitle": "Evidencia",
-    "evidence": {
-      "spec": "TODO: spec real de un proyecto",
-      "correction": "TODO: caso en que corregí a la IA y por qué",
-      "adr": "TODO: ADR (registro de decisión de arquitectura)"
-    }
-  },
-  "aiUsage": {
-    "label": "Uso de IA",
-    "author": "Hecho principalmente por mí.",
-    "partial": "Parte del desarrollo lo hice yo y parte fue con asistencia de IA.",
-    "assisted": "Asistido por agentes de IA. El diseño, la arquitectura, la seguridad y las métricas los definí yo.",
-    "consult": "Sin agentes de IA. Usé la IA solo como consulta, como un Stack Overflow personalizado."
-  },
-  "databases": {
-    "title": "Bases de datos y habilidades",
-    "honest": "No me considero DBA experto, pero…",
-    "body": "TODO: describir qué sé hacer en bases de datos y en qué contextos lo he aplicado.",
-    "evidenceTitle": "Evidencia",
-    "evidenceBody": "TODO: evidencia de Procex, Paymi y Datos de Energía en Colombia.",
-    "explainTitle": "EXPLAIN antes y después",
-    "explainTodo": "TODO: bloque EXPLAIN antes y después de una optimización real.",
-    "explainBefore": "Antes",
-    "explainAfter": "Después"
-  },
   "timeline": {
-    "title": "Trayectoria",
-    "stages": {
-      "firstSteps": "Primeros pasos",
-      "backendPayments": "Backend y pagos",
-      "data": "Datos"
-    }
+    "title": "Trayectoria"
   },
   "about": {
     "title": "Sobre mí",
@@ -120,7 +59,7 @@
     "languagesLabel": "Idiomas",
     "languages": "Español nativo · inglés B1 (en mejora activa)",
     "educationLabel": "Formación",
-    "education": "Ingeniería de Sistemas (Institución Universitaria de Envigado, noveno semestre, 2022–2027) · TODO: confirmar nombre exacto del programa · Técnico en Programación de Software (SENA, 2021) · AWS Academy Cloud Computing (en curso)",
+    "education": "Ingeniería en Sistemas e Informática (Institución Universitaria de Envigado, noveno semestre, 2022–2027) · Técnico en Programación de Software (SENA, 2021) · AWS Academy Cloud Computing (en curso)",
     "photoAlt": {
       "portrait": "Retrato de Mauricio Correa sobre fondo oscuro",
       "dog": "Mauricio sonriendo con su perro sobre los hombros durante una caminata",
@@ -130,7 +69,6 @@
   "contact": {
     "title": "Contacto",
     "intro": "Para roles de Data Engineer y para trabajo freelance de datos y backend.",
-    "status": "Freelance y abierto a roles de Data Engineer en Colombia o remoto.",
     "emailLabel": "Correo",
     "emailValue": "mauro.celis620@gmail.com",
     "githubLabel": "GitHub",
@@ -157,10 +95,11 @@
     "tldr": "En resumen",
     "demo": "Demo",
     "stack": "Stack",
-    "aiNote": "Nota sobre IA",
-    "videoTodo": "TODO: video demo con datos ficticios"
+    "repo": "Ver código en GitHub"
   },
   "skills": {
+    "title": "Habilidades",
+    "intro": "Lo que uso a diario y lo que estoy explorando. Implemento con apoyo de agentes de IA; el diseño, la arquitectura y la revisión son míos.",
     "categories": {
       "language": "Lenguajes",
       "data": "Datos",
@@ -200,9 +139,7 @@
       "crm": "App / CRM",
       "landings": "Landings",
       "waData": "Volumen de datos de WhatsApp",
-      "todoProvider": "TODO: proveedor del LLM",
-      "todoModel": "TODO: modelo de OpenAI",
-      "todoEvolutionHost": "TODO: confirmar Railway"
+      "decisionModel": "modelo de decisión"
     }
   },
   "pipeline": {

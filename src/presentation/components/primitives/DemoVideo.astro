@@ -1,0 +1,20 @@
+---
+interface Props {
+  /** Full `.mp4` path under public/, e.g. `/media/kibo/demo.mp4`. */
+  src: string;
+  poster?: string;
+  label: string;
+}
+const { src, poster, label } = Astro.props;
+---
+
+<video
+  class="aspect-video w-full rounded-lg border border-border bg-surface-2 object-cover"
+  controls
+  playsinline
+  preload="none"
+  poster={poster}
+  aria-label={label}
+>
+  <source src={src} type="video/mp4" />
+</video>

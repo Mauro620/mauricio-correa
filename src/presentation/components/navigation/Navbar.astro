@@ -10,7 +10,7 @@ interface Props {
   path: string;
 }
 const { locale, path } = Astro.props;
-const ids = ['featured', 'bigdata', 'inprogress', 'ai', 'databases', 'timeline', 'about', 'contact'] as const;
+const ids = ['featured', 'skills', 'timeline', 'about', 'contact'] as const;
 const items = ids.map((id) => ({ id, label: t(locale, `nav.${id}`) }));
 ---
 

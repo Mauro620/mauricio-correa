@@ -11,7 +11,7 @@ interface Props {
 const { skill, locale } = Astro.props;
 ---
 
-<GlowSurface as="li" class="card list-none gap-1" float>
+<GlowSurface as="li" class="card list-none gap-1">
   <p class="font-mono text-base text-text" data-depth="3">{skill.name}</p>
   <p class="font-mono text-[0.6875rem] uppercase tracking-wider text-muted" data-depth="2">
     {t(locale, `skills.levels.${skill.level}`)}

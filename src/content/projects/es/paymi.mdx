@@ -1,41 +1,36 @@
 ---
 title: 'Paymi'
-tldr: 'Plataforma web de créditos de libranza y libre inversión (PWA), en producción desde el 30 de noviembre de 2025.'
+tldr: 'PWA de adelanto de nómina para empleados de empresas aliadas: piden el adelanto desde el celular y se descuenta de la siguiente nómina. En producción desde el 30 de noviembre de 2025.'
 status: production
 role: 'lead-developer'
 category: featured
 featuredOrder: 1
-stack: ['FastAPI', 'Python', 'PostgreSQL', 'React (PWA)', 'Railway', 'Cloudinary', 'Resend']
-aiUsage: partial
+logo: '/logos/paymi.svg'
+media:
+  loop: '/media/paymi/loop'
+  poster: '/media/paymi/loop-poster.jpg'
+  demo: '/media/paymi/demo.mp4'
+  demoPoster: '/media/paymi/demo-poster.jpg'
+stack: ['FastAPI', 'Python', 'PostgreSQL', 'React (PWA)', 'Railway', 'Cloudinary', 'Resend', 'Git', 'Docker']
 ---
 
 ## Problema
 
-TODO: describir el problema que resuelve la plataforma y para quién.
+Paymi integra su servicio a empresas para que sus empleados pidan adelantos de nómina sin trámites en papel: solicitud, cupo, fianza, firma del pagaré y seguimiento desde el celular. El valor se descuenta de la siguiente nómina. Legalmente opera como crédito de libranza y libre inversión.
 
-## Arquitectura
+## Solución
 
-Usuario (móvil / escritorio) → React PWA → FastAPI (API REST) → PostgreSQL. FastAPI se conecta con Cloudinary (imágenes, firmas, documentos) y Resend (emails transaccionales). React PWA, FastAPI y PostgreSQL corren en un contenedor de Railway.
+PWA en React conectada a una API en FastAPI sobre PostgreSQL, con Cloudinary para documentos y firmas, y Resend para correos.
 
+- **Carga masiva de empleados por Excel**, la parte más compleja: 21 columnas por empleado. El archivo se valida fila por fila y cada error indica fila, columna y empleado. Luego pasa por una tabla de staging y se fusiona en lotes de 200, con un savepoint por fila para que un registro malo no tumbe el resto.
+- **Reglas de negocio parametrizadas en la base de datos** (tasas, comisiones, topes) en lugar de quemarlas en el código.
+- **Integración con la fianza externa** con números de obligación únicos, para que un reintento no duplique la operación.
+- **Notificaciones en tiempo real** al empleado por WebSocket autenticado con JWT; límite de intentos en el login.
 
-## Decisiones y trade-offs
+**Lo que falló:** la carga masiva se caía por timeout en empresas grandes. Había consultas N+1 y un handler asíncrono que bloqueaba el event loop, lo que tumbaba el health check y hacía que Railway reiniciara el servicio. Lo resolví con carga anticipada de relaciones y moviendo el trabajo pesado a un threadpool.
 
-- Esquemas PostgreSQL con arquitectura multicapa, pensados para escalabilidad y mantenibilidad.
-- Pasarelas de pago (PlacetoPay / Evertec) integradas desde FastAPI mediante APIs REST.
-- CI/CD con Railway para automatizar despliegues.
+## Resultado
 
-TODO: costos y trade-offs de cada decisión.
-
-## Qué falló y cómo lo resolví
-
-TODO: un fallo real y su corrección.
-
-## Resultados
-
-- En producción desde el 2025-11-30, con ~2.000 usuarios.
-- +8.000 `TODO: confirmar si son créditos de libranza o transacciones`.
-
-## Enlaces
-
-- Repositorio: confidencial, sin enlace. El caso se cuenta con arquitectura, decisiones y demo con datos ficticios.
-- TODO: video demo con datos ficticios (`public/media/`).
+- En producción desde el 30 de noviembre de 2025: ~2.000 empleados de 2 empresas aliadas y más de 8.000 transacciones.
+- Más de 400 tests automatizados en el backend y 32 migraciones versionadas con Alembic.
+- Código confidencial; el demo con datos ficticios está al inicio de esta página.

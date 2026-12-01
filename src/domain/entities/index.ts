@@ -1,13 +1,20 @@
 import type {
-  AiUsage,
   Locale,
   ProjectCategory,
   ProjectRole,
   ProjectStatus,
   SkillCategory,
   SkillLevel,
-  TimelineStageId,
 } from '../value-objects/index.ts';
+
+export interface ProjectMedia {
+  /** Muted loop for cards, path without extension under public/ (`.webm` + `.mp4`). */
+  readonly loop?: string;
+  readonly poster?: string;
+  /** Full demo video (`.mp4`) shown with controls on the case study. */
+  readonly demo?: string;
+  readonly demoPoster?: string;
+}
 
 export interface Project {
   readonly slug: string;
@@ -19,9 +26,11 @@ export interface Project {
   readonly category: ProjectCategory;
   readonly featuredOrder?: number;
   readonly stack: readonly string[];
-  readonly aiUsage: AiUsage;
+  /** Public repository URL; absent for private/confidential code. */
+  readonly repo?: string;
   /** Path under public/, e.g. `/logos/kibo.svg`. Brand logos keep their own colors. */
   readonly logo?: string;
+  readonly media?: ProjectMedia;
 }
 
 export interface Experience {
@@ -29,13 +38,12 @@ export interface Experience {
   readonly locale: Locale;
   readonly company: string;
   readonly role: string;
-  readonly stage: TimelineStageId;
   /** `YYYY-MM`. Absent until the user confirms it (TODO). */
   readonly start?: string;
   /** `YYYY-MM`. Absent = current. */
   readonly end?: string;
   readonly summary: string;
-  readonly aiUsage: AiUsage;
+  readonly stack?: readonly string[];
 }
 
 export interface Skill {
@@ -43,9 +51,4 @@ export interface Skill {
   readonly name: string;
   readonly category: SkillCategory;
   readonly level: SkillLevel;
-}
-
-export interface TimelineStage {
-  readonly id: TimelineStageId;
-  readonly experiences: readonly Experience[];
 }

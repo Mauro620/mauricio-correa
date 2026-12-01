@@ -9,7 +9,7 @@
     background: var(--bg);
   }
   body {
-    background: var(--bg);
+    /* El fondo vive en html: un body opaco taparía el BackgroundField (z-index -1). */
     color: var(--text);
     font-family: var(--font-sans);
     line-height: 1.6;

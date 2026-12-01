@@ -1,35 +1,29 @@
 ---
 title: 'Payments Data Pipeline'
-tldr: 'Pipeline batch sobre transacciones sintéticas: capa raw en S3, PySpark, modelo dimensional en Redshift y scoring de riesgo. En progreso.'
+tldr: 'Proyecto de laboratorio en construcción: pipeline batch sobre pagos sintéticos. Listo el generador idempotente (2 M de eventos); siguen las capas en PySpark y Airflow.'
 status: in-progress
 role: 'self-study'
 category: in-progress
-stack: ['Python', 'PySpark', 'AWS S3', 'Amazon Redshift', 'Airflow', 'Terraform', 'Docker']
-aiUsage: assisted
+stack: ['Python', 'Parquet', 'PySpark', 'Airflow', 'PostgreSQL', 'Docker', 'pytest']
+repo: 'https://github.com/Mauro620/payment-data-pipeline'
 ---
+
+> En construcción. Es un proyecto de laboratorio para aprender: el objetivo es practicar el diseño de un pipeline real, no operar en producción.
 
 ## Problema
 
-TODO: describir el problema que modela el pipeline (autoestudio).
+Modelar de punta a punta los datos de una pasarela de pagos (tasa de aprobación, volumen por comercio, riesgo), a partir de lo que vi en integraciones reales con PlacetoPay/Evertec.
 
-## Arquitectura
+## Solución
 
-Capa raw en S3 → procesamiento con PySpark → modelo dimensional en Redshift → capa de scoring de riesgo. Agregando ahora orquestación con Airflow e infraestructura con Terraform, con Docker y CI.
+Generador en Python de eventos de pago para 50 comercios ficticios, escritos como Parquet crudo particionado por fecha. Siguen las capas bronze y silver en PySpark, el modelo dimensional y la orquestación con Airflow.
 
-TODO: diagrama con `ArchitectureDiagram`.
+- **Un evento por cambio de estado**, no una foto al cierre del día: los pagos en efectivo se resuelven al día siguiente y la capa cruda nunca se modifica.
+- **Particiones regenerables:** cada comercio y día tiene su propia semilla, así que una partición se puede rehacer sola con el mismo resultado.
+- **Escrituras idempotentes:** archivo temporal y reemplazo atómico; IDs deterministas.
+- **Datos sucios a propósito** (duplicados, nulos, montos y transiciones inválidas) para probar la calidad y la cuarentena en silver.
 
-## Decisiones y trade-offs
+## Resultado
 
-TODO: decisiones de diseño y sus costos.
-
-## Qué falló y cómo lo resolví
-
-TODO: un fallo real y su corrección, cuando exista.
-
-## Resultados
-
-TODO: métricas medidas, cuando el pipeline corra de punta a punta. No inventar cifras.
-
-## Enlaces
-
-TODO: repositorio y demo en video (`public/media/`).
+- 294 particiones diarias, 2,07 M de eventos y 1,02 M de transacciones; 11 tests en verde.
+- En progreso: capas bronze/silver, warehouse y scoring de riesgo.

@@ -4,37 +4,21 @@ tldr: 'CNN that classifies lung and colon histopathology images into 5 classes, 
 status: complete
 role: 'lead-developer'
 category: bigdata
-stack: ['Python', 'TensorFlow', 'Gradio', 'Twilio', 'Docker']
-aiUsage: assisted
+stack: ['Python', 'TensorFlow', 'Gradio', 'Twilio', 'Docker', 'Git']
+repo: 'https://github.com/Mauro620/BigData-SickPrediction'
 ---
 
 ## Problem
 
-TODO: describe the clinical or research problem behind the classifier.
+Support the detection of lung and colon cancer from histopathological images, telling benign tissue apart from three types of carcinoma.
 
-## Architecture
+## Solution
 
-CNN (TensorFlow) trained on 25,000 lung and colon histopathology images (5 classes), served in a Gradio web app. Twilio SMS alerts. Everything containerized with Docker.
+- A TensorFlow CNN trained on the public Kaggle dataset of 25,000 images (5 classes).
+- A Gradio web interface to upload an image and see the prediction.
+- An SMS alert through Twilio when the result is malignant.
+- Training and app split into Docker Compose profiles, with credentials kept out of the code.
 
-TODO: diagram with `ArchitectureDiagram`.
+## Result
 
-## Decisions and trade-offs
-
-- CNN with TensorFlow trained on the 25,000-image set (5 classes).
-- Gradio interface to try the model from the browser.
-- SMS alerts with Twilio.
-
-TODO: costs and trade-offs of each decision.
-
-## What failed and how I fixed it
-
-TODO: one real failure and its fix.
-
-## Results
-
-TODO: measured metrics (accuracy, per-class sensitivity). No invented figures.
-
-## Links
-
-- Repository: https://github.com/Mauro620/BigData-SickPrediction
-- TODO: demo video (`public/media/`) and/or unlisted YouTube.
+A working 5-class classifier, served in a containerized web app that starts with a single command.

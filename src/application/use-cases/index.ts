@@ -1,5 +1,5 @@
-import type { Project, Skill, TimelineStage } from '../../domain/entities/index.ts';
-import { groupByStage, orderFeatured } from '../../domain/rules/index.ts';
+import type { Experience, Project, Skill } from '../../domain/entities/index.ts';
+import { orderFeatured, sortByRecent } from '../../domain/rules/index.ts';
 import type { Locale, ProjectCategory } from '../../domain/value-objects/index.ts';
 import type { ExperienceRepository, ProjectRepository, SkillRepository } from '../ports/index.ts';
 
@@ -15,7 +15,7 @@ export const getProjectsByCategory = async (
   locale: Locale,
 ): Promise<Project[]> => (await repo.list(locale)).filter((p) => p.category === category);
 
-export const getTimeline = async (repo: ExperienceRepository, locale: Locale): Promise<TimelineStage[]> =>
-  groupByStage(await repo.list(locale));
+export const getTimeline = async (repo: ExperienceRepository, locale: Locale): Promise<Experience[]> =>
+  sortByRecent(await repo.list(locale));
 
 export const getSkills = (repo: SkillRepository): Promise<Skill[]> => repo.list();

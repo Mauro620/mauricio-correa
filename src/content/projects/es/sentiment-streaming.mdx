@@ -4,37 +4,27 @@ tldr: 'Pipeline de sentimiento en tiempo real con Spark Structured Streaming, mo
 status: complete
 role: 'lead-developer'
 category: bigdata
-stack: ['Python', 'PySpark', 'Spark Structured Streaming', 'MongoDB', 'Flask', 'Power BI', 'Docker', 'Jenkins']
-aiUsage: assisted
+stack: ['Python', 'PySpark', 'Spark Structured Streaming', 'MongoDB', 'Flask', 'Power BI', 'Docker', 'Jenkins', 'Git']
+repo: 'https://github.com/Mauro620/SentimentsStream'
 ---
 
 ## Problema
 
-TODO: describir el problema real que resuelve el análisis de sentimiento.
+Clasificar comentarios como positivos, negativos o neutros en casi tiempo real y dejar los resultados listos para un dashboard, con un pipeline Big Data completo.
 
-## Arquitectura
+## Solución
 
-Socket producer → PySpark (Spark Structured Streaming) → MongoDB, con capas raw / bronze / silver.
+Un productor por socket alimenta Spark Structured Streaming en micro-lotes de 5 s. Un modelo de PySpark ML (TF-IDF + Naive Bayes, stopwords en español e inglés) clasifica y guarda en MongoDB. Una API en Flask expone resultados, estadísticas y predicciones para Power BI.
 
-TODO: diagrama con `ArchitectureDiagram`.
+- Clean Architecture en el servicio de Spark y en la API.
+- Socket en lugar de Kafka para simular el streaming sin infraestructura extra.
+- Modelo versionado y montado en solo lectura en la API.
+- Jenkins con lint, tests unitarios en paralelo, build de imágenes, integración y smoke test.
 
-## Decisiones y trade-offs
+**Lo que falló:** en CI los contenedores chocaban entre ejecuciones por nombres fijos, y el smoke test corría desde el host de Jenkins, fuera de la red de Docker. Quité los nombres fijos, agregué limpieza de volúmenes y moví el smoke test a un contenedor efímero dentro de la red.
 
-- Modelo NLP en PySpark (tokenización, TF-IDF, Naive Bayes) con artefactos y métricas versionados.
-- API REST en Flask con autenticación por API key, que sirve predicciones a dashboards de Power BI.
-- Clean Architecture, Docker Compose y Jenkins CI ejecutando ruff, black y pytest en cada build.
+## Resultado
 
-TODO: costos y trade-offs de cada decisión.
-
-## Qué falló y cómo lo resolví
-
-TODO: un fallo real y su corrección.
-
-## Resultados
-
-TODO: métricas medidas. No inventar cifras.
-
-## Enlaces
-
-- Repositorio: https://github.com/Mauro620/SentimentsStream
-- TODO: video demo (`public/media/`) y/o YouTube no listado.
+- Pipeline de punta a punta funcionando con Docker Compose y dashboard de Power BI.
+- 38 tests (unitarios e integración) en la API y en Spark.
+- Lección: el modelo marcó 100 % de accuracy porque el dataset tenía solo 30 textos únicos repetidos, es decir, fuga entre entrenamiento y prueba. El siguiente paso es entrenarlo con un dataset real.

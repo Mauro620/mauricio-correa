@@ -2,6 +2,7 @@
 import type { Project } from '../../../domain/entities/index.ts';
 import { localizedPath, t } from '../../../i18n/index.ts';
 import Badge from '../primitives/Badge.astro';
+import GithubIcon from '../primitives/GithubIcon.astro';
 import GlowSurface from '../primitives/GlowSurface.astro';
 import Tag from '../primitives/Tag.astro';
 import VideoLoop from '../primitives/VideoLoop.astro';
@@ -15,16 +16,39 @@ const { locale } = project;
 
 <GlowSurface as="li" class="card relative list-none" float>
   <div class="relative" data-depth="1">
-    <VideoLoop label={project.title} locale={locale} />
-    {
-      project.logo && (
-        <span class="absolute top-3 left-3 grid size-12 place-items-center rounded-xl bg-[#F4EFE7] p-1 shadow-md">
-          <img src={project.logo} alt="" width="40" height="40" loading="lazy" decoding="async" class="size-10" />
-        </span>
-      )
-    }
+    <VideoLoop
+      src={project.media?.loop}
+      poster={project.media?.poster}
+      label={project.title}
+    />
+    {project.logo && (
+      <span class="absolute top-3 left-3 grid size-12 place-items-center rounded-xl bg-[#F4EFE7] p-1 shadow-md">
+        <img
+          src={project.logo}
+          alt=""
+          width="40"
+          height="40"
+          loading="lazy"
+          decoding="async"
+          class="size-10"
+        />
+      </span>
+    )}
   </div>
-  <div data-depth="2"><Badge locale={locale} status={project.status} role={project.role} /></div>
+  <div class="flex items-center justify-between gap-3" data-depth="2">
+    <Badge locale={locale} status={project.status} role={project.role} />
+    {project.repo && (
+      <a
+        href={project.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${t(locale, 'case.repo')} · ${project.title}`}
+        class="relative z-10 grid size-11 shrink-0 place-items-center rounded-full border border-border text-muted transition-colors hover:border-red-400 hover:text-red-400"
+      >
+        <GithubIcon />
+      </a>
+    )}
+  </div>
   <div class="flex flex-col gap-3" data-depth="3">
     <h3 class="text-2xl">
       <a
@@ -37,9 +61,10 @@ const { locale } = project;
     <p class="text-sm text-muted">{project.tldr}</p>
   </div>
   <ul class="mt-auto flex flex-wrap gap-2" data-depth="2">
-    {project.stack.map((s) => <li><Tag>{s}</Tag></li>)}
+    {project.stack.map((s) => (
+      <li>
+        <Tag>{s}</Tag>
+      </li>
+    ))}
   </ul>
-  <p class="font-mono text-xs text-muted" data-depth="3">
-    {t(locale, 'aiUsage.label')}: {t(locale, `aiUsage.${project.aiUsage}`)}
-  </p>
 </GlowSurface>

@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "Mauricio Correa",
     "homeTitle": "Mauricio Correa — Data Engineer",
-    "homeDescription": "Data Engineer with real payment systems experience. Projects, background, and AI usage declared openly."
+    "homeDescription": "Data Engineer with production experience in payment systems: pipelines, data modeling and backend."
   },
   "skip": {
     "toContent": "Skip to content"
@@ -10,10 +10,7 @@
   "nav": {
     "label": "Main navigation",
     "featured": "Projects",
-    "bigdata": "Big Data",
-    "inprogress": "In progress",
-    "ai": "AI",
-    "databases": "Databases",
+    "skills": "Skills",
     "timeline": "Timeline",
     "about": "About",
     "contact": "Contact",
@@ -33,84 +30,26 @@
     "ctaProjects": "View projects",
     "ctaCv": "Download CV",
     "ctaContact": "Contact",
-    "pipelineLabel": "Data pipeline: raw, bronze, silver and gold"
+    "ribbonLabel": "Projects: drag, use the left and right arrow keys, or tap a card"
   },
   "proof": {
-    "title": "Quick credibility",
+    "title": "At a glance",
     "yearsValue": "~3",
     "yearsLabel": "years in production software",
     "companiesLabel": "Companies",
     "stackLabel": "Core stack",
     "metric1Value": "~2,000",
-    "metric1Label": "users on Paymi, in production since Nov 2025",
+    "metric1Label": "employees use Paymi, in production since Nov 2025",
     "metric2Value": "30+",
     "metric2Label": "merchant payment-gateway integrations audited (Evertec)"
   },
   "featured": {
-    "title": "Featured projects",
-    "intro": "Each project states its status, my role, and how much of its development was AI-assisted.",
+    "title": "Projects",
+    "intro": "From products in production to self-study: each one shows its status and my role.",
     "viewCase": "View case study"
   },
-  "bigdata": {
-    "title": "Big Data and data science",
-    "intro": "Data projects covering streaming and predictive models."
-  },
-  "inprogress": {
-    "title": "In progress",
-    "intro": "What I am building right now, with the actual status of each stage.",
-    "roadmapTitle": "Roadmap",
-    "done": "Done",
-    "pending": "Pending",
-    "roadmapTodo": "TODO: roadmap stages with their real status.",
-    "learningTitle": "What I am learning",
-    "learningTodo": "TODO: current topics and study source."
-  },
-  "ai": {
-    "title": "AI-assisted development, directed by judgment",
-    "intro": "I use AI agents to implement. Design, architecture and review remain my decisions.",
-    "flowLabel": "Workflow",
-    "steps": {
-      "businessModel": "Business model",
-      "dataModeling": "Data modeling",
-      "architecture": "Architecture and infrastructure",
-      "specification": "Specification for the AI",
-      "implementation": "Implementation with Claude Code",
-      "review": "Review",
-      "reviewChecks": "Security · optimization · availability",
-      "testing": "Testing and deployment"
-    },
-    "evidenceTitle": "Evidence",
-    "evidence": {
-      "spec": "TODO: real spec from a project",
-      "correction": "TODO: a case where I corrected the AI and why",
-      "adr": "TODO: ADR (architecture decision record)"
-    }
-  },
-  "aiUsage": {
-    "label": "AI usage",
-    "author": "Mostly built by me.",
-    "partial": "I built part of the work myself and part with AI assistance.",
-    "assisted": "Assisted by AI agents. I defined the design, architecture, security and metrics.",
-    "consult": "No AI agents. I used AI only as a consultation tool, like a personalized Stack Overflow."
-  },
-  "databases": {
-    "title": "Databases and skills",
-    "honest": "I don't consider myself an expert DBA, but…",
-    "body": "TODO: describe what I can do with databases and the contexts where I have applied it.",
-    "evidenceTitle": "Evidence",
-    "evidenceBody": "TODO: evidence from Procex, Paymi and Colombia Energy Data.",
-    "explainTitle": "EXPLAIN before and after",
-    "explainTodo": "TODO: EXPLAIN block before and after a real optimization.",
-    "explainBefore": "Before",
-    "explainAfter": "After"
-  },
   "timeline": {
-    "title": "Timeline",
-    "stages": {
-      "firstSteps": "First steps",
-      "backendPayments": "Backend and payments",
-      "data": "Data"
-    }
+    "title": "Timeline"
   },
   "about": {
     "title": "About",
@@ -120,7 +59,7 @@
     "languagesLabel": "Languages",
     "languages": "Native Spanish · English B1 (actively improving)",
     "educationLabel": "Education",
-    "education": "Systems Engineering (Institución Universitaria de Envigado, ninth semester, 2022–2027) · TODO: confirm the program's exact name · Software Programming Technician (SENA, 2021) · AWS Academy Cloud Computing (in progress)",
+    "education": "Systems and Informatics Engineering (Institución Universitaria de Envigado, ninth semester, 2022–2027) · Software Programming Technician (SENA, 2021) · AWS Academy Cloud Computing (in progress)",
     "photoAlt": {
       "portrait": "Portrait of Mauricio Correa against a dark background",
       "dog": "Mauricio smiling with his dog on his shoulders during a hike",
@@ -130,7 +69,6 @@
   "contact": {
     "title": "Contact",
     "intro": "For Data Engineer roles and for freelance data and backend work.",
-    "status": "Freelance and open to Data Engineer roles in Colombia or remote.",
     "emailLabel": "Email",
     "emailValue": "mauro.celis620@gmail.com",
     "githubLabel": "GitHub",
@@ -157,10 +95,11 @@
     "tldr": "In short",
     "demo": "Demo",
     "stack": "Stack",
-    "aiNote": "AI note",
-    "videoTodo": "TODO: demo video with fictional data"
+    "repo": "View code on GitHub"
   },
   "skills": {
+    "title": "Skills",
+    "intro": "What I use daily and what I am exploring. I implement with help from AI agents; design, architecture and review are mine.",
     "categories": {
       "language": "Languages",
       "data": "Data",
@@ -200,9 +139,7 @@
       "crm": "App / CRM",
       "landings": "Landings",
       "waData": "WhatsApp data volume",
-      "todoProvider": "TODO: LLM provider",
-      "todoModel": "TODO: OpenAI model",
-      "todoEvolutionHost": "TODO: confirm Railway"
+      "decisionModel": "decision model"
     }
   },
   "pipeline": {

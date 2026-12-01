@@ -1,0 +1,30 @@
+---
+title: 'ECS Fargate CI/CD con Terraform'
+tldr: 'Despliegue en AWS de una app en contenedores: ECS Fargate detrás de un ALB, autoescalado por CPU y pipeline CI/CD con aprobación manual. Infraestructura 100 % en Terraform.'
+status: complete
+role: 'self-study'
+category: featured
+featuredOrder: 4
+stack: ['Terraform', 'AWS ECS Fargate', 'ALB', 'ECR', 'CodePipeline', 'CodeBuild', 'CloudWatch', 'Docker']
+---
+
+## Problema
+
+Llevar una app en contenedores a AWS con una configuración cercana a producción: alta disponibilidad, escalado automático y despliegues continuos desde GitHub, sin pasos manuales en la consola.
+
+## Solución
+
+Push a GitHub → CodePipeline → CodeBuild (imagen a ECR) → aprobación manual → despliegue rolling en ECS Fargate (2 a 4 tareas en 2 zonas) detrás de un Application Load Balancer. Estado de Terraform remoto en S3.
+
+- **Fargate en lugar de EC2:** sin servidores que parchar.
+- **Responsabilidades separadas:** Terraform ignora el número de tareas y la versión de la imagen; el autoescalado y el pipeline son dueños de cada uno, así un `apply` no revierte un despliegue.
+- **Despliegue sin caída:** se mantiene el 100 % de tareas sanas mientras sube la nueva versión.
+- **Red mínima y barata:** IP pública en las tareas en vez de NAT Gateway; el security group solo admite tráfico desde el ALB.
+- **Imágenes escaneadas** al subir a ECR, con política de ciclo de vida.
+
+**Lo que falló:** para probar el autoescalado generé carga con ECS Exec, pero el proceso moría al cerrar la sesión, incluso con `nohup`. La sesión mata el grupo de procesos completo; lo resolví manteniéndola abierta, una tarea por terminal.
+
+## Resultado
+
+- 28 recursos de AWS definidos en Terraform y despliegue automático de cada push.
+- Autoescalado probado: bajo carga de CPU el servicio pasa de 2 a 4 tareas.

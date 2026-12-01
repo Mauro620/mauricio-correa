@@ -1,0 +1,51 @@
+---
+// Fondo único y fijo: tres masas de luz que derivan solas y recorren la página con el scroll,
+// para que ninguna sección vea la misma composición.
+---
+
+<div class="bg-field" data-motion="bg-field" aria-hidden="true">
+  <span class="orb orb-a" data-orb="a"></span>
+  <span class="orb orb-b" data-orb="b"></span>
+  <span class="orb orb-c" data-orb="c"></span>
+</div>
+
+<style>
+  .bg-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    width: min(60rem, 120vw);
+    aspect-ratio: 1;
+    will-change: transform;
+  }
+  .orb-a {
+    top: -20%;
+    left: -15%;
+    background: radial-gradient(circle closest-side, rgb(92 10 20 / 0.7), transparent);
+  }
+  .orb-b {
+    right: -20%;
+    bottom: -25%;
+    background: radial-gradient(circle closest-side, rgb(229 23 47 / 0.2), transparent);
+  }
+  .orb-c {
+    top: 30%;
+    left: 35%;
+    width: min(44rem, 90vw);
+    background: radial-gradient(circle closest-side, rgb(92 10 20 / 0.45), transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .orb-a { animation: drift-a 38s ease-in-out infinite alternate; }
+    .orb-b { animation: drift-b 46s ease-in-out infinite alternate; }
+    .orb-c { animation: drift-c 31s ease-in-out infinite alternate; }
+  }
+  @keyframes drift-a { to { transform: translate3d(14vw, 10vh, 0) scale(1.15); } }
+  @keyframes drift-b { to { transform: translate3d(-16vw, -12vh, 0) scale(0.9); } }
+  @keyframes drift-c { to { transform: translate3d(-10vw, 14vh, 0) scale(1.25); } }
+</style>

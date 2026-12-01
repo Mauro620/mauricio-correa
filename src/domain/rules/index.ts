@@ -1,5 +1,4 @@
-import type { Experience, Project, TimelineStage } from '../entities/index.ts';
-import { TIMELINE_STAGES } from '../value-objects/index.ts';
+import type { Experience, Project } from '../entities/index.ts';
 
 export function orderFeatured(projects: readonly Project[]): Project[] {
   return projects
@@ -7,13 +6,10 @@ export function orderFeatured(projects: readonly Project[]): Project[] {
     .sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity));
 }
 
-export function groupByStage(experiences: readonly Experience[]): TimelineStage[] {
-  return TIMELINE_STAGES.map((id) => ({
-    id,
-    experiences: experiences
-      .filter((e) => e.stage === id)
-      .sort((a, b) => (a.start ?? '').localeCompare(b.start ?? '')),
-  })).filter((s) => s.experiences.length > 0);
+/** Most recent first: current roles (no end) lead, then by end, then by start. */
+export function sortByRecent(experiences: readonly Experience[]): Experience[] {
+  const key = (e: Experience) => `${e.end ?? '9999-99'}|${e.start ?? ''}`;
+  return [...experiences].sort((a, b) => key(b).localeCompare(key(a)));
 }
 
 const monthIndex = (ym: string): number => {

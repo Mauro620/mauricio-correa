@@ -1,35 +1,29 @@
 ---
 title: 'Payments Data Pipeline'
-tldr: 'Batch pipeline over synthetic transactions: S3 raw layer, PySpark, a Redshift dimensional model and risk scoring. In progress.'
+tldr: 'Lab project under construction: a batch pipeline over synthetic payments. The idempotent generator (2M events) is done; PySpark and Airflow layers come next.'
 status: in-progress
 role: 'self-study'
 category: in-progress
-stack: ['Python', 'PySpark', 'AWS S3', 'Amazon Redshift', 'Airflow', 'Terraform', 'Docker']
-aiUsage: assisted
+stack: ['Python', 'Parquet', 'PySpark', 'Airflow', 'PostgreSQL', 'Docker', 'pytest']
+repo: 'https://github.com/Mauro620/payment-data-pipeline'
 ---
+
+> Under construction. This is a lab project for learning: the goal is to practice designing a real pipeline, not to run it in production.
 
 ## Problem
 
-TODO: describe the problem the pipeline models (self-study).
+Model a payment gateway's data end to end (approval rate, volume per merchant, risk), based on what I saw in real PlacetoPay/Evertec integrations.
 
-## Architecture
+## Solution
 
-S3 raw layer → PySpark processing → Redshift dimensional model → risk-scoring layer. Currently adding Airflow orchestration and Terraform infrastructure, with Docker and CI.
+A Python generator of payment events for 50 fictional merchants, written as raw Parquet partitioned by date. Next come the bronze and silver layers in PySpark, the dimensional model and Airflow orchestration.
 
-TODO: diagram with `ArchitectureDiagram`.
+- **One event per state change**, not an end-of-day snapshot: cash payments settle the next day, and the raw layer is never modified.
+- **Regenerable partitions:** each merchant and day has its own seed, so one partition can be rebuilt alone with the same result.
+- **Idempotent writes:** temp file plus atomic replace; deterministic IDs.
+- **Dirty data on purpose** (duplicates, nulls, invalid amounts and transitions) to exercise quality checks and quarantine in silver.
 
-## Decisions and trade-offs
+## Result
 
-TODO: design decisions and their costs.
-
-## What failed and how I fixed it
-
-TODO: one real failure and its fix, once there is one.
-
-## Results
-
-TODO: measured metrics, once the pipeline runs end to end. No invented figures.
-
-## Links
-
-TODO: repository and demo video (`public/media/`).
+- 294 daily partitions, 2.07M events and 1.02M transactions; 11 tests passing.
+- In progress: bronze/silver layers, warehouse and risk scoring.

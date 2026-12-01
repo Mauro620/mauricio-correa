@@ -1,41 +1,36 @@
 ---
 title: 'Paymi'
-tldr: 'Web platform for payroll-deduction and personal loans (PWA), in production since November 30, 2025.'
+tldr: 'Payroll-advance PWA for employees of partner companies: they request the advance from their phone and it is deducted from the next payroll. In production since November 30, 2025.'
 status: production
 role: 'lead-developer'
 category: featured
 featuredOrder: 1
-stack: ['FastAPI', 'Python', 'PostgreSQL', 'React (PWA)', 'Railway', 'Cloudinary', 'Resend']
-aiUsage: partial
+logo: '/logos/paymi.svg'
+media:
+  loop: '/media/paymi/loop'
+  poster: '/media/paymi/loop-poster.jpg'
+  demo: '/media/paymi/demo.mp4'
+  demoPoster: '/media/paymi/demo-poster.jpg'
+stack: ['FastAPI', 'Python', 'PostgreSQL', 'React (PWA)', 'Railway', 'Cloudinary', 'Resend', 'Git', 'Docker']
 ---
 
 ## Problem
 
-TODO: describe the problem the platform solves and for whom.
+Paymi plugs into companies so their employees can request payroll advances without paperwork: request, credit limit, guarantee, promissory-note signature and tracking from a phone. The amount is deducted from the next payroll. Legally it operates as payroll-deduction (libranza) credit.
 
-## Architecture
+## Solution
 
-User (mobile / desktop) → React PWA → FastAPI (REST API) → PostgreSQL. FastAPI connects to Cloudinary (images, signatures, documents) and Resend (transactional emails). React PWA, FastAPI and PostgreSQL run in a Railway container.
+A React PWA backed by a FastAPI API on PostgreSQL, with Cloudinary for documents and signatures and Resend for email.
 
+- **Bulk employee upload from Excel**, the hardest part: 21 columns per employee. The file is validated row by row, and each error names the row, column and employee. It then goes through a staging table and is merged in batches of 200, with a savepoint per row so one bad record does not take down the rest.
+- **Business rules parameterized in the database** (rates, fees, caps) instead of hardcoded.
+- **External guarantee integration** with unique obligation numbers, so a retry never duplicates the operation.
+- **Real-time notifications** to the employee over a JWT-authenticated WebSocket; rate-limited login.
 
-## Decisions and trade-offs
+**What failed:** the bulk upload timed out for large companies. N+1 queries and an async handler blocking the event loop took down the health check, and Railway restarted the service. I fixed it with eager loading and by moving the heavy work to a threadpool.
 
-- PostgreSQL schemas with a multilayer architecture, designed for scalability and maintainability.
-- Payment gateways (PlacetoPay / Evertec) integrated from FastAPI through REST APIs.
-- CI/CD with Railway to automate deployments.
+## Result
 
-TODO: costs and trade-offs of each decision.
-
-## What failed and how I fixed it
-
-TODO: one real failure and its fix.
-
-## Results
-
-- In production since 2025-11-30, with ~2,000 users.
-- 8,000+ `TODO: confirm whether these are payroll-loan credits or transactions`.
-
-## Links
-
-- Repository: confidential, no link. The case is told through architecture, decisions and a demo with fictional data.
-- TODO: demo video with fictional data (`public/media/`).
+- In production since November 30, 2025: ~2,000 employees across 2 partner companies and 8,000+ transactions.
+- 400+ automated backend tests and 32 versioned Alembic migrations.
+- Confidential code; the demo with fictional data is at the top of this page.

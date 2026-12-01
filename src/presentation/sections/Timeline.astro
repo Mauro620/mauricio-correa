@@ -1,5 +1,5 @@
 ---
-import type { TimelineStage } from '../../domain/entities/index.ts';
+import type { Experience } from '../../domain/entities/index.ts';
 import type { Locale } from '../../domain/value-objects/index.ts';
 import { t } from '../../i18n/index.ts';
 import ExperienceCard from '../components/cards/ExperienceCard.astro';
@@ -7,26 +7,16 @@ import Section from '../components/primitives/Section.astro';
 
 interface Props {
   locale: Locale;
-  stages: readonly TimelineStage[];
+  experiences: readonly Experience[];
 }
-const { locale, stages } = Astro.props;
-const camel = (s: string) => s.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
+const { locale, experiences } = Astro.props;
 ---
 
 <Section id="timeline" title={t(locale, 'timeline.title')}>
   <div class="relative pl-6 md:pl-10">
     <span data-motion="timeline-line" class="absolute inset-y-0 left-0 w-px origin-top bg-red-500" aria-hidden="true"></span>
-    <ol class="space-y-14">
-      {
-        stages.map((s) => (
-          <li>
-            <h3 class="mb-5 text-2xl">{t(locale, `timeline.stages.${camel(s.id)}`)}</h3>
-            <ul class="grid gap-4 md:grid-cols-2">
-              {s.experiences.map((e) => <ExperienceCard experience={e} />)}
-            </ul>
-          </li>
-        ))
-      }
+    <ol class="grid gap-4 md:grid-cols-2">
+      {experiences.map((e) => <ExperienceCard experience={e} />)}
     </ol>
   </div>
 </Section>
